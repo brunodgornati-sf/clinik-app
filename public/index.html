@@ -320,14 +320,24 @@
         </div>
       </div>
 
-      <!-- Agenda Cruzada Dinámica (Con Contador de Sesiones y Enlace de WhatsApp) -->
+      <!-- Agenda Cruzada Dinámica con Filtro por Profesional -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 border-b pb-4">
           <div>
             <h2 class="text-lg font-bold text-[#1d4e5f]">Agenda Cruzada en Tiempo Real & Recordatorios</h2>
-            <p class="text-xs text-slate-500">Visualizá el avance de sesiones y envíale un recordatorio por WhatsApp al paciente con un solo clic</p>
+            <p class="text-xs text-slate-500">Filtrá por profesional para ver únicamente sus turnos, el avance de sesiones y enviar recordatorios por WhatsApp</p>
           </div>
-          <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Sincronizado En Vivo</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="filtro-profesional-sec" class="text-xs font-bold text-slate-700">🩺 Filtrar Profesional:</label>
+            <select id="filtro-profesional-sec" onchange="renderizarAgendaCruzada()" class="text-xs font-bold border border-[#1d4e5f] bg-cyan-50/70 text-[#1d4e5f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#1d4e5f] cursor-pointer">
+              <option value="TODOS">Todos los profesionales</option>
+              <option value="Lic. Lucía">Lic. Lucía</option>
+              <option value="Lic. Carolina">Lic. Carolina</option>
+              <option value="Lic. Tomás">Lic. Tomás</option>
+              <option value="Lic. Gabriel">Lic. Gabriel</option>
+            </select>
+            <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full">Sincronizado En Vivo</span>
+          </div>
         </div>
 
         <div class="overflow-x-auto">
@@ -426,9 +436,21 @@
         </div>
 
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <h3 class="font-bold text-[#1d4e5f] text-sm flex items-center justify-between">
-            <span>📅 Mis Turnos Asignados (Sincronizados con Secretaría y Turnero)</span>
-          </h3>
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b pb-3">
+            <h3 class="font-bold text-[#1d4e5f] text-sm flex items-center gap-2">
+              <span>📅 Mis Turnos Asignados (Sincronizados con Secretaría y Turnero)</span>
+            </h3>
+            <div class="flex items-center gap-2">
+              <label for="filtro-profesional-prof" class="text-xs font-bold text-slate-700">🩺 Ver agenda de:</label>
+              <select id="filtro-profesional-prof" onchange="cargarTurnosProfesional()" class="text-xs font-bold border border-[#1d4e5f] bg-cyan-50/70 text-[#1d4e5f] rounded-xl px-3 py-1.5 outline-none focus:ring-2 focus:ring-[#1d4e5f] cursor-pointer">
+                <option value="TODOS">Todos los profesionales</option>
+                <option value="Lic. Lucía">Lic. Lucía</option>
+                <option value="Lic. Carolina">Lic. Carolina</option>
+                <option value="Lic. Tomás">Lic. Tomás</option>
+                <option value="Lic. Gabriel">Lic. Gabriel</option>
+              </select>
+            </div>
+          </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
@@ -671,7 +693,7 @@
     let cupos = {
       convencional: [
         { id: 'c_lun_1', horario: 'Lunes - 08:00 a 08:50 hs', profesional: 'Lic. Lucía', ocupados: 2, max: 4 },
-        { id: 'c_lun_2', horario: 'Lunes - 13:00 a 13:50 hs', profesional: 'Lic. Carolina / Tomás', ocupados: 1, max: 4 },
+        { id: 'c_lun_2', horario: 'Lunes - 13:00 a 13:50 hs', profesional: 'Lic. Carolina', ocupados: 1, max: 4 },
         { id: 'c_mie_1', horario: 'Miércoles - 08:00 a 08:50 hs', profesional: 'Lic. Lucía', ocupados: 3, max: 4 }
       ],
       quiropraxia: [
@@ -687,7 +709,7 @@
       "carlos gómez": {
         nombreDisplay: "Carlos Gómez",
         dni: "28.450.112",
-        telefono: "3424112233", // Sin espacios ni guiones para facilitar el link de WA
+        telefono: "3424112233",
         cobertura: "OSDE 210",
         patologia: "Tendinitis rotuliana crónica D",
         afeccion: "Dolor en rodilla al subir escaleras",
@@ -781,7 +803,6 @@
       }
     }
 
-    // GUARDAR TURNO MANUAL DESDE SECRETARÍA
     function guardarTurnoManualSecretaria() {
       const nombre = document.getElementById('manual-nombre').value.trim();
       const dni = document.getElementById('manual-dni').value.trim();
@@ -797,7 +818,7 @@
       }
 
       const keyPaciente = nombre.toLowerCase();
-      const telClean = tel.replace(/\D/g,''); // Limpiar caracteres para WhatsApp
+      const telClean = tel.replace(/\D/g,'');
 
       basePacientes[keyPaciente] = {
         nombreDisplay: nombre,
@@ -831,15 +852,21 @@
       document.getElementById('manual-horario').value = '';
     }
 
-    // RENDERIZAR AGENDA CRUZADA CON CONTADOR DE SESIONES Y BOTÓN DE WHATSAPP
     function renderizarAgendaCruzada() {
       const tbody = document.getElementById('tabla-agenda-cruzada');
+      const filtroSel = document.getElementById('filtro-profesional-sec').value;
       tbody.innerHTML = '';
 
-      turnosAgendados.forEach(turno => {
+      const turnosFiltrados = turnosAgendados.filter(t => filtroSel === 'TODOS' || t.profesional === filtroSel);
+
+      if (turnosFiltrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">No hay turnos asignados para <strong>${filtroSel}</strong> con el filtro actual.</td></tr>`;
+        return;
+      }
+
+      turnosFiltrados.forEach(turno => {
         const pac = basePacientes[turno.pacienteKey] || { nombreDisplay: turno.pacienteKey, dni: '-', telefono: '3420000000', cobertura: '-', sesiones: '1 / 10 sesiones' };
         
-        // Link directo a WhatsApp con mensaje preconfigurado
         const telWa = pac.telefono ? pac.telefono.replace(/\D/g,'') : '3420000000';
         const mensajeWa = encodeURIComponent(`Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con ${turno.profesional}. Te esperamos!`);
         const urlWa = `https://wa.me/${telWa}?text=${mensajeWa}`;
@@ -947,14 +974,23 @@
       document.getElementById('login-profesional').classList.add('hidden');
       document.getElementById('contenido-profesional').classList.remove('hidden');
       document.getElementById('titulo-profesional-activo').innerText = "Panel Clínico - " + profesionalActivo;
+      document.getElementById('filtro-profesional-prof').value = profesionalActivo;
       cargarTurnosProfesional();
     }
 
     function cargarTurnosProfesional() {
       const tabla = document.getElementById('tabla-turnos-profesional');
+      const filtroProf = document.getElementById('filtro-profesional-prof').value;
       tabla.innerHTML = '';
 
-      turnosAgendados.forEach(turno => {
+      const turnosFiltrados = turnosAgendados.filter(t => filtroProf === 'TODOS' || t.profesional === filtroProf);
+
+      if (turnosFiltrados.length === 0) {
+        tabla.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">No hay turnos asignados para <strong>${filtroProf}</strong> con el filtro actual.</td></tr>`;
+        return;
+      }
+
+      turnosFiltrados.forEach(turno => {
         const pac = basePacientes[turno.pacienteKey] || { nombreDisplay: turno.pacienteKey, dni: '-', telefono: '-', cobertura: '-' };
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
