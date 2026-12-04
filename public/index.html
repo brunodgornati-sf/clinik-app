@@ -25,6 +25,30 @@
       box-shadow: 0 10px 25px -5px rgba(29, 78, 95, 0.25), 0 4px 10px -2px rgba(107, 29, 47, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.9);
       border: 3px solid #ffffff;
     }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumen-impresion-hcd,
+      #resumen-impresion-hcd * {
+        visibility: visible;
+      }
+      #resumen-impresion-hcd {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
@@ -291,7 +315,7 @@
         <p class="text-xs text-slate-500">Buscá un paciente por nombre o hacé clic en "Abrir HCD" en la agenda para ver DNI, teléfono, obra social, afección y estudios.</p>
         
         <div class="flex gap-2">
-          <input type="text" id="input-buscar-paciente-sec" placeholder="Ej: Carlos Gómez, Marcos Paz, Lucía Fernández o el paciente cargado..." class="flex-1 text-xs border rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
+          <input type="text" id="input-buscar-paciente-sec" placeholder="Ej: Carlos Gómez, Marcos Paz, María Páez o el paciente cargado..." class="flex-1 text-xs border rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
           <button onclick="buscarHistorialPaciente('sec')" class="px-4 py-2 bg-[#1d4e5f] hover:bg-cyan-900 text-white font-bold text-xs rounded-xl shadow transition">Buscar Expediente</button>
         </div>
 
@@ -471,7 +495,7 @@
           </div>
         </div>
 
-        <!-- Body Map y EVA -->
+        <!-- Body Map, EVA, Evolución y Ejercicios Domiciliarios -->
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
           <div class="flex justify-between items-center border-b pb-3">
             <div>
@@ -520,29 +544,44 @@
                 <label class="block text-xs font-bold text-slate-700 mb-1">Patología Derivada por Médico</label>
                 <input type="text" id="input-patologia-medica" placeholder="Ej: Hernia L4-L5" class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
               </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">📝 Observaciones de Evolución Clínica</label>
+                <textarea id="input-evolucion-clinica" rows="3" placeholder="Ej: Mejoría progresiva del rango articular, menor dolor nocturno y tolerancia adecuada a cargas..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]"></textarea>
+              </div>
             </div>
 
             <div class="space-y-4 flex flex-col justify-between">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">📁 Enlace o Archivo de Estudios (RX / RMN)</label>
-                <input type="url" id="input-link-estudios" placeholder="Pegá enlace de Drive / Dropbox..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f] mb-2" />
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">📁 Enlace o Archivo de Estudios (RX / RMN)</label>
+                  <input type="url" id="input-link-estudios" placeholder="Pegá enlace de Drive / Dropbox..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">🏋️ Plan de Ejercicios Domiciliarios</label>
+                  <textarea id="input-ejercicios-domiciliarios" rows="3" placeholder="Ej: Movilidad suave 2 veces al día, elongación isquiotibial 3x30s, evitar flexión forzada..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]"></textarea>
+                </div>
               </div>
               <button onclick="guardarFichaCompleta()" class="w-full bg-[#6b1d2f] text-white font-bold text-sm py-3 rounded-xl shadow hover:bg-rose-900 transition">Guardar Ficha Corporal & Estudios</button>
             </div>
           </div>
         </div>
 
-        <!-- Buscador HCD Profesionales -->
+        <!-- Buscador HCD Profesionales + Exportar / Imprimir PDF -->
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <h3 class="font-bold text-[#1d4e5f] text-sm">🔍 Buscador Universal de Historia Clínica del Paciente</h3>
           <div class="flex gap-2">
-            <input type="text" id="input-buscar-paciente-prof" placeholder="Ingrese nombre del paciente..." class="flex-1 text-xs border rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
+            <input type="text" id="input-buscar-paciente-prof" placeholder="Ingrese nombre del paciente (Ej: Carlos Gómez)..." class="flex-1 text-xs border rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
             <button onclick="buscarHistorialPaciente('prof')" class="px-4 py-2 bg-[#1d4e5f] text-white font-bold text-xs rounded-xl shadow">Buscar</button>
           </div>
-          <div id="resultado-busqueda-paciente-prof" class="hidden bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2 text-xs">
+          <div id="resultado-busqueda-paciente-prof" class="hidden bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3 text-xs">
             <div class="flex flex-wrap justify-between items-center border-b pb-2 gap-2">
               <p class="font-black text-sm text-[#1d4e5f]" id="res-nombre-prof">-</p>
-              <span class="px-2.5 py-0.5 bg-rose-100 text-[#6b1d2f] font-bold rounded-full" id="res-cobertura-prof">-</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 bg-rose-100 text-[#6b1d2f] font-bold rounded-full" id="res-cobertura-prof">-</span>
+                <button onclick="exportarResumenHcdPdf()" class="px-3 py-1 bg-[#1d4e5f] hover:bg-cyan-900 text-white font-bold rounded-xl shadow-sm text-[11px] transition flex items-center gap-1">
+                  <span>📄</span> Imprimir / Exportar PDF
+                </button>
+              </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               <p>🪪 <strong>DNI:</strong> <span id="res-dni-prof">-</span></p>
@@ -551,6 +590,45 @@
               <p>📋 <strong>Sesiones / Turno:</strong> <span id="res-sesiones-prof">-</span></p>
             </div>
             <p class="pt-1">💰 <strong>Estado Administrativo:</strong> <span id="res-deuda-prof" class="font-bold">-</span></p>
+          </div>
+
+          <!-- Plantilla limpia exclusiva para Imprimir / Guardar como PDF -->
+          <div id="resumen-impresion-hcd" class="hidden bg-white border border-slate-300 p-6 rounded-2xl space-y-4 text-xs text-slate-800">
+            <div class="flex justify-between items-start border-b-2 border-[#1d4e5f] pb-3">
+              <div>
+                <h4 class="text-lg font-black text-[#1d4e5f]">CliniK — Resumen de Historia Clínica</h4>
+                <p class="text-[11px] text-slate-500">Consultorio de Rehabilitación y Salud Funcional · San Lorenzo 2826, Santa Fe Capital</p>
+              </div>
+              <div class="text-right text-[11px] text-slate-600">
+                <p><strong>Fecha de emisión:</strong> <span id="print-fecha">-</span></p>
+                <p><strong>Profesional:</strong> <span id="print-profesional">-</span></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p><strong>Paciente:</strong> <span id="print-nombre">-</span></p>
+              <p><strong>DNI:</strong> <span id="print-dni">-</span></p>
+              <p><strong>Teléfono:</strong> <span id="print-tel">-</span></p>
+              <p><strong>Cobertura / Obra Social:</strong> <span id="print-cobertura">-</span></p>
+              <p><strong>Avance de Sesiones:</strong> <span id="print-sesiones">-</span></p>
+              <p><strong>Estado Administrativo:</strong> <span id="print-deuda">-</span></p>
+            </div>
+
+            <div class="space-y-2 border-t border-slate-200 pt-3">
+              <p><strong>Diagnóstico / Patología Registrada:</strong> <span id="print-patologia">-</span></p>
+              <p><strong>Patología Derivada por Médico:</strong> <span id="print-patologia-medica">-</span></p>
+              <p><strong>Afección / Síntoma Principal:</strong> <span id="print-afeccion">-</span></p>
+              <p><strong>Escala Visual Analógica (EVA):</strong> <span id="print-eva">-</span></p>
+              <p><strong>Puntos Marcados en Body Map:</strong> <span id="print-bodymap">-</span></p>
+              <p><strong>Enlace / Estudios Adjuntos:</strong> <span id="print-estudios">-</span></p>
+              <p><strong>Observaciones de Evolución Clínica:</strong> <span id="print-evolucion">-</span></p>
+              <p><strong>Plan de Ejercicios Domiciliarios:</strong> <span id="print-ejercicios">-</span></p>
+            </div>
+
+            <div class="pt-6 border-t border-slate-200 flex justify-between items-end text-[11px] text-slate-500">
+              <span>Informe generado para médico derivante y seguimiento clínico.</span>
+              <span class="font-semibold text-slate-700">Firma y sello profesional: ______________________</span>
+            </div>
           </div>
         </div>
       </div>
@@ -774,8 +852,8 @@
     let totalEspecial = 20000;
     let countEspecial = 1;
     let profesionalActivo = "";
+    let ultimoPacienteConsultadoKey = "";
 
-    // Detecta si un string tipo "10 / 10 sesiones" o "10 / 10" llegó a su última sesión
     function esUltimaSesion(textoSesiones) {
       if (!textoSesiones) return false;
       const match = textoSesiones.match(/(\d+)\s*\/\s*(\d+)/);
@@ -785,7 +863,6 @@
       return total > 0 && actual >= total;
     }
 
-    // Formatea el texto de sesiones de forma prolija
     function formatearTextoSesiones(raw) {
       const limpio = (raw || "1 / 10").trim();
       return /sesi[oó]n/i.test(limpio) ? limpio : `${limpio} sesiones`;
@@ -893,7 +970,7 @@
       renderizarAgendaCruzada();
       if (profesionalActivo) cargarTurnosProfesional();
 
-      alert(`¡Turno manual guardado con éxito para ${nombre}!\n\nAsignado a ${profesional} (${horario} - ${sesionesTexto}). Sincronizado con la agenda y su Historia Clínica.`);
+      alert(`¡Turno manual guardado con éxito para ${nombre}!\n\nAsignado a${profesional} (${horario} -${sesionesTexto}). Sincronizado con la agenda y su Historia Clínica.`);
 
       document.getElementById('manual-nombre').value = '';
       document.getElementById('manual-dni').value = '';
@@ -922,8 +999,8 @@
         const telWa = pac.telefono ? pac.telefono.replace(/\D/g,'') : '3420000000';
         const mensajeWa = encodeURIComponent(
           ultima
-            ? `Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con ${turno.profesional}. Hoy cursa tu última sesión del ciclo, por favor traé o consultá por tu nueva orden/bono si continuás!`
-            : `Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con ${turno.profesional}. Te esperamos!`
+            ? `Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con${turno.profesional}. Hoy cursa tu última sesión del ciclo, por favor traé o consultá por tu nueva orden/bono si continuás!`
+            : `Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con${turno.profesional}. Te esperamos!`
         );
         const urlWa = `https://wa.me/${telWa}?text=${mensajeWa}`;
 
@@ -934,7 +1011,7 @@
           <td class="p-3">${turno.especialidad}</td>
           <td class="p-3">
             <div class="font-bold text-slate-900">${pac.nombreDisplay}</div>
-            <div class="text-[11px] text-slate-500">DNI: ${pac.dni} | Tel: ${pac.telefono}</div>
+            <div class="text-[11px] text-slate-500">DNI: ${pac.dni} \vert{} Tel:${pac.telefono}</div>
             <button onclick="verHistorialDirecto('${turno.pacienteKey}')" class="mt-1 px-2 py-0.5 bg-cyan-100 text-[#1d4e5f] hover:bg-cyan-200 font-bold rounded text-[10px] transition">📁 Abrir HCD</button>
           </td>
           <td class="p-3">${badgeSesionesHtml(pac.sesiones)}</td>
@@ -1053,7 +1130,7 @@
             <span class="font-bold text-slate-900">${pac.nombreDisplay}</span>
             <button onclick="completarBusquedaProfesional('${turno.pacienteKey}')" class="ml-2 px-2 py-0.5 bg-cyan-100 text-[#1d4e5f] hover:bg-cyan-200 font-bold rounded text-[10px]">📁 Abrir HCD</button>
           </td>
-          <td class="p-3 text-slate-600">DNI: ${pac.dni} | 📱 ${pac.telefono}</td>
+          <td class="p-3 text-slate-600">DNI: ${pac.dni} \vert{} 📱 ${pac.telefono}</td>
           <td class="p-3">${badgeSesionesHtml(pac.sesiones)}</td>
           <td class="p-3">${turno.especialidad} (${turno.profesional})</td>
         `;
@@ -1071,6 +1148,9 @@
       const p = basePacientes[query];
       const resContainer = document.getElementById(tipo === 'sec' ? 'resultado-busqueda-paciente-sec' : 'resultado-busqueda-paciente-prof');
       if (p) {
+        if (tipo === 'prof') {
+          ultimoPacienteConsultadoKey = query;
+        }
         const ultima = esUltimaSesion(p.sesiones);
         const sesionesResumen = ultima ? `${p.sesiones} — ⚠️ ÚLTIMA SESIÓN DEL CICLO` : p.sesiones;
 
@@ -1095,6 +1175,48 @@
       }
     }
 
+    function exportarResumenHcdPdf() {
+      const p = basePacientes[ultimoPacienteConsultadoKey];
+      if (!p) {
+        alert("Primero buscá o abrí la ficha de un paciente para generar su resumen.");
+        return;
+      }
+
+      const puntosFrente = document.querySelectorAll('#puntos-frente-container > div').length;
+      const puntosEspalda = document.querySelectorAll('#puntos-espalda-container > div').length;
+      const evaVal = document.getElementById('rango-eva').value;
+      const patMedica = document.getElementById('input-patologia-medica').value.trim() || "No especificada en ficha";
+      const linkEstudios = document.getElementById('input-link-estudios').value.trim() || "Sin enlace registrado";
+      const evolucion = document.getElementById('input-evolucion-clinica').value.trim() || "Sin observaciones adicionales registradas";
+      const ejercicios = document.getElementById('input-ejercicios-domiciliarios').value.trim() || "Sin indicaciones domiciliarias registradas";
+      const hoy = new Date().toLocaleDateString('es-AR');
+
+      document.getElementById('print-fecha').innerText = hoy;
+      document.getElementById('print-profesional').innerText = profesionalActivo || "Staff Profesional CliniK";
+      document.getElementById('print-nombre').innerText = p.nombreDisplay;
+      document.getElementById('print-dni').innerText = p.dni;
+      document.getElementById('print-tel').innerText = p.telefono;
+      document.getElementById('print-cobertura').innerText = p.cobertura;
+      document.getElementById('print-sesiones').innerText = p.sesiones;
+      document.getElementById('print-deuda').innerText = p.estadoDeuda;
+      document.getElementById('print-patologia').innerText = p.patologia;
+      document.getElementById('print-patologia-medica').innerText = patMedica;
+      document.getElementById('print-afeccion').innerText = p.afeccion;
+      document.getElementById('print-eva').innerText = `${evaVal} / 10`; document.getElementById('print-bodymap').innerText = `${puntosFrente} punto(s) en vista frente · ${puntosEspalda} punto(s) en vista espaldas`;
+      document.getElementById('print-estudios').innerText = linkEstudios;
+      document.getElementById('print-evolucion').innerText = evolucion;
+      document.getElementById('print-ejercicios').innerText = ejercicios;
+
+      const contenedorImpresion = document.getElementById('resumen-impresion-hcd');
+      contenedorImpresion.classList.remove('hidden');
+
+      window.print();
+
+      setTimeout(() => {
+        contenedorImpresion.classList.add('hidden');
+      }, 400);
+    }
+
     function marcarBodyMap(event, vista) {
       const area = event.currentTarget;
       const rect = area.getBoundingClientRect();
@@ -1116,7 +1238,7 @@
     }
 
     function guardarFichaCompleta() {
-      alert("Ficha corporal y estudios guardados correctamente en la Historia Clínica.");
+      alert("Ficha corporal, evolución, ejercicios y estudios guardados correctamente en la Historia Clínica.");
     }
 
     function cerrarSesionProfesional() {
@@ -1144,30 +1266,7 @@
         return;
       }
 
-      const coberturaFinal = tipoCobertura === 'Particular' ? 'Particular' : `Obra Social: ${nombreOS}`;
-      const keyPaciente = nombre.toLowerCase();
-      const telClean = telefono.replace(/\D/g,'');
-
-      let slotElegido = null;
-      cupos[especialidad].forEach(slot => {
-        if (slot.id === idTurno) {
-          slot.ocupados += 1;
-          slotElegido = slot;
-        }
-      });
-
-      const montoSeña = especialidad === 'convencional' ? 3000 : 20000;
-      const nombreEsp = especialidad === 'convencional' ? 'Kinesiología Convencional' : (especialidad === 'quiropraxia' ? 'Quiropraxia' : 'RPG / ATM');
-
-      basePacientes[keyPaciente] = {
-        nombreDisplay: nombre,
-        dni: dni,
-        telefono: telClean,
-        cobertura: coberturaFinal,
-        patologia: "Primera consulta / Evaluación kinésica",
-        afeccion: "Reservado vía Turnero Web",
-        sesiones: "1 / 10 sesiones",
-        estadoDeuda: `✓ Seña abonada ($${montoSeña.toLocaleString('es-AR')})`
+      const coberturaFinal = tipoCobertura === 'Particular' ? 'Particular' : `Obra Social: ${nombreOS}`; const keyPaciente = nombre.toLowerCase(); const telClean = telefono.replace(/\D/g,'');  let slotElegido = null; cupos[especialidad].forEach(slot => { if (slot.id === idTurno) { slot.ocupados += 1; slotElegido = slot; } });  const montoSeña = especialidad === 'convencional' ? 3000 : 20000; const nombreEsp = especialidad === 'convencional' ? 'Kinesiología Convencional' : (especialidad === 'quiropraxia' ? 'Quiropraxia' : 'RPG / ATM');  basePacientes[keyPaciente] = { nombreDisplay: nombre, dni: dni, telefono: telClean, cobertura: coberturaFinal, patologia: "Primera consulta / Evaluación kinésica", afeccion: "Reservado vía Turnero Web", sesiones: "1 / 10 sesiones", estadoDeuda: `✓ Seña abonada ($${montoSeña.toLocaleString('es-AR')})`
       };
 
       turnosAgendados.unshift({
@@ -1176,31 +1275,4 @@
         pacienteKey: keyPaciente,
         profesional: slotElegido ? slotElegido.profesional : "Staff CliniK",
         estado: "espera",
-        obs: `Turno Web - Seña $${montoSeña.toLocaleString('es-AR')} ✓`
-      });
-
-      if (especialidad === 'convencional') {
-        totalConvencional += 3000;
-        countConvencional += 1;
-        document.getElementById('caja-convencional-monto').innerText = `$${totalConvencional.toLocaleString('es-AR')} (${countConvencional} turnos)`;
-      } else {
-        totalEspecial += 20000;
-        countEspecial += 1;
-        document.getElementById('caja-especial-monto').innerText = `$${totalEspecial.toLocaleString('es-AR')} (${countEspecial} turnos)`;
-      }
-      document.getElementById('caja-total-monto').innerText = `$${(totalConvencional + totalEspecial).toLocaleString('es-AR')}`;
-
-      renderizarGrillaTurnos();
-      renderizarAgendaCruzada();
-
-      alert(`¡Turno confirmado para ${nombre}!\n\nTus datos ya quedaron sincronizados con Secretaría, el Profesional y tu Historia Clínica.`);
-      
-      document.getElementById('input-nombre-paciente').value = '';
-      document.getElementById('input-dni-paciente').value = '';
-      document.getElementById('input-tel-paciente').value = '';
-      document.getElementById('input-obra-social-nombre').value = '';
-      document.getElementById('input-comprobante').value = '';
-    }
-  </script>
-</body>
-</html>
+        obs: `Turno Web - Seña $${montoSeña.toLocaleString('es-AR')} ✓` });  if (especialidad === 'convencional') { totalConvencional += 3000; countConvencional += 1; document.getElementById('caja-convencional-monto').innerText = `$${totalConvencional.toLocaleString('es-AR')} (${countConvencional} turnos)`; } else { totalEspecial += 20000; countEspecial += 1; document.getElementById('caja-especial-monto').innerText = `$${totalEspecial.toLocaleString('es-AR')}
