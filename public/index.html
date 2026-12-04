@@ -87,48 +87,54 @@
     <section id="panel-secretaria" class="space-y-6">
       
       <!-- ENCABEZADO DE SECRETARÍA CON LOGO CIRCULAR EN LATERAL IZQUIERDO -->
-      <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center gap-5">
-        <div class="w-24 h-24 rounded-full logo-marco-circular flex items-center justify-center flex-shrink-0 p-1.5 relative overflow-hidden">
-          <svg viewBox="0 0 220 220" class="w-full h-full">
-            <defs>
-              <radialGradient id="bgGradSec" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#e5e7eb"/>
-              </radialGradient>
-            </defs>
-            <circle cx="110" cy="110" r="108" fill="url(#bgGradSec)"/>
-            <path d="M172 38 Q195 105 178 165 Q172 110 165 45 Z" fill="#c2185b"/>
-            <circle cx="155" cy="46" r="4.5" fill="#9ca3af"/>
-            <circle cx="158" cy="60" r="5.5" fill="#9ca3af"/>
-            <circle cx="160" cy="76" r="6.5" fill="#9ca3af"/>
-            <circle cx="161" cy="94" r="7" fill="#9ca3af"/>
-            <circle cx="160" cy="112" r="7.5" fill="#9ca3af"/>
-            <circle cx="158" cy="130" r="7" fill="#9ca3af"/>
-            <circle cx="155" cy="147" r="6" fill="#9ca3af"/>
-            <circle cx="146" cy="52" r="2.2" fill="#9ca3af"/>
-            <circle cx="148" cy="68" r="2.5" fill="#9ca3af"/>
-            <circle cx="149" cy="85" r="2.8" fill="#9ca3af"/>
-            <circle cx="149" cy="103" r="3" fill="#9ca3af"/>
-            <circle cx="147" cy="121" r="2.8" fill="#9ca3af"/>
-            <circle cx="144" cy="138" r="2.5" fill="#9ca3af"/>
-            <text x="20" y="122" font-family="Georgia, serif" font-weight="bold" font-size="45" fill="#0e5a73" letter-spacing="-1">CliniK</text>
-            <text x="110" y="146" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle" letter-spacing="0.4">CONSULTORIO DE REHABILITACIÓN</text>
-            <text x="110" y="157" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle" letter-spacing="0.4">Y SALUD FUNCIONAL</text>
-          </svg>
+      <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-5">
+        <div class="flex flex-col sm:flex-row items-center gap-5">
+          <div class="w-24 h-24 rounded-full logo-marco-circular flex items-center justify-center flex-shrink-0 p-1.5 relative overflow-hidden">
+            <svg viewBox="0 0 220 220" class="w-full h-full">
+              <defs>
+                <radialGradient id="bgGradSec" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#e5e7eb"/>
+                </radialGradient>
+              </defs>
+              <circle cx="110" cy="110" r="108" fill="url(#bgGradSec)"/>
+              <path d="M172 38 Q195 105 178 165 Q172 110 165 45 Z" fill="#c2185b"/>
+              <circle cx="155" cy="46" r="4.5" fill="#9ca3af"/>
+              <circle cx="158" cy="60" r="5.5" fill="#9ca3af"/>
+              <circle cx="160" cy="76" r="6.5" fill="#9ca3af"/>
+              <circle cx="161" cy="94" r="7" fill="#9ca3af"/>
+              <circle cx="160" cy="112" r="7.5" fill="#9ca3af"/>
+              <circle cx="158" cy="130" r="7" fill="#9ca3af"/>
+              <circle cx="155" cy="147" r="6" fill="#9ca3af"/>
+              <circle cx="146" cy="52" r="2.2" fill="#9ca3af"/>
+              <circle cx="148" cy="68" r="2.5" fill="#9ca3af"/>
+              <circle cx="149" cy="85" r="2.8" fill="#9ca3af"/>
+              <circle cx="149" cy="103" r="3" fill="#9ca3af"/>
+              <circle cx="147" cy="121" r="2.8" fill="#9ca3af"/>
+              <circle cx="144" cy="138" r="2.5" fill="#9ca3af"/>
+              <text x="20" y="122" font-family="Georgia, serif" font-weight="bold" font-size="45" fill="#0e5a73" letter-spacing="-1">CliniK</text>
+              <text x="110" y="146" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle" letter-spacing="0.4">CONSULTORIO DE REHABILITACIÓN</text>
+              <text x="110" y="157" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle" letter-spacing="0.4">Y SALUD FUNCIONAL</text>
+            </svg>
+          </div>
+
+          <div class="text-center sm:text-left">
+            <span class="px-2.5 py-0.5 bg-cyan-50 text-[#1d4e5f] border border-cyan-200 rounded-full text-[11px] font-bold">Administración Central</span>
+            <h2 class="text-lg font-extrabold text-[#1d4e5f] mt-1">Panel de Gestión - Secretaría & Recepción</h2>
+            <p class="text-xs text-slate-500">Dashboard de obras sociales, agendamiento manual, control de caja, estampillas e historias clínicas sincronizadas.</p>
+          </div>
         </div>
 
-        <div class="text-center sm:text-left">
-          <span class="px-2.5 py-0.5 bg-cyan-50 text-[#1d4e5f] border border-cyan-200 rounded-full text-[11px] font-bold">Administración Central</span>
-          <h2 class="text-lg font-extrabold text-[#1d4e5f] mt-1">Panel de Gestión - Secretaría & Recepción</h2>
-          <p class="text-xs text-slate-500">Dashboard de obras sociales, agendamiento manual, control de caja, estampillas e historias clínicas sincronizadas.</p>
-        </div>
+        <button onclick="restaurarDatosIniciales()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 transition flex-shrink-0">
+          ↺ Restaurar Datos Base
+        </button>
       </div>
 
-      <!-- DASHBOARD DE OBRAS SOCIALES ATENDIDAS (EN VIVO) -->
+      <!-- DASHBOARD DE OBRAS SOCIALES ATENDIDAS (EN VIVO + ÚLTIMA SESIÓN + PENDIENTES) -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 border-b pb-4">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-bold text-[#1d4e5f] text-sm uppercase tracking-wider">🏥 Dashboard de Obras Sociales Atendidas</h3>
               <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-extrabold rounded-full">Actualización en Vivo</span>
             </div>
@@ -272,13 +278,13 @@
                   <td class="p-2 font-bold text-slate-800">Marcos Paz</td>
                   <td class="p-2 text-amber-700 font-medium">Debe Estampilla IAPOS</td>
                   <td class="p-2 font-bold">$4.500</td>
-                  <td class="p-2"><button onclick="alert('Estampilla cobrada y registrada en caja.')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Cobrar ✓</button></td>
+                  <td class="p-2"><button onclick="cobrarDeudaPaciente('marcos paz', '✓ Estampilla IAPOS abonada ($4.500)')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Cobrar ✓</button></td>
                 </tr>
                 <tr>
                   <td class="p-2 font-bold text-slate-800">María Páez</td>
                   <td class="p-2 text-rose-700 font-medium">Debe Sesión y Estampilla</td>
                   <td class="p-2 font-bold">$12.000</td>
-                  <td class="p-2"><button onclick="alert('Cobro total registrado con éxito.')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Cobrar ✓</button></td>
+                  <td class="p-2"><button onclick="cobrarDeudaPaciente('maría páez', '✓ Sesión y estampilla abonadas ($12.000)')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">Cobrar ✓</button></td>
                 </tr>
               </tbody>
             </table>
@@ -371,445 +377,4 @@
               <div class="flex flex-wrap gap-3 mt-1 text-[11px] text-slate-600">
                 <span>🪪 <strong>DNI:</strong> <span id="res-dni-sec">-</span></span>
                 <span>📱 <strong>Tel:</strong> <span id="res-tel-sec">-</span></span>
-                <span>🏥 <strong>Cobertura:</strong> <span id="res-cobertura-sec" class="font-bold text-[#6b1d2f]">-</span></span>
-                <span>🩺 <strong>Estado / Alta:</strong> <span id="res-alta-sec" class="font-bold text-[#1d4e5f]">-</span></span>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="res-deuda-sec" class="px-3 py-1 bg-emerald-100 text-emerald-800 font-bold rounded-full">✓ Al día</span>
-              <button onclick="enviarResumenWhatsapp('sec')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm text-[11px] transition flex items-center gap-1">
-                <span>💬</span> Enviar Resumen WA
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <p class="font-bold text-slate-700 mb-1">Patología Médica / Diagnóstico:</p>
-              <p id="res-patologia-sec" class="text-slate-600 font-medium">-</p>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <p class="font-bold text-slate-700 mb-1">Afección / Síntoma Principal:</p>
-              <p id="res-afeccion-sec" class="text-slate-600">-</p>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <p class="font-bold text-slate-700 mb-1">Sesiones / Estado Turno:</p>
-              <p id="res-sesiones-sec" class="text-slate-600">-</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <p class="font-bold text-slate-700 mb-1">📝 Evolución Clínica (Cargada por Profesional):</p>
-              <p id="res-evolucion-sec" class="text-slate-600">-</p>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <p class="font-bold text-slate-700 mb-1">🏋️ Plan de Ejercicios Domiciliarios:</p>
-              <p id="res-ejercicios-sec" class="text-slate-600">-</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Agenda Cruzada Dinámica con Filtro por Profesional y Cobertura -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 border-b pb-4">
-          <div>
-            <h2 class="text-lg font-bold text-[#1d4e5f]">Agenda Cruzada en Tiempo Real & Recordatorios</h2>
-            <p class="text-xs text-slate-500">Filtrá por profesional o cobertura, visualizá alertas de última sesión y enviá recordatorios por WhatsApp</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="filtro-profesional-sec" class="text-xs font-bold text-slate-700">🩺 Profesional:</label>
-            <select id="filtro-profesional-sec" onchange="renderizarAgendaCruzada()" class="text-xs font-bold border border-[#1d4e5f] bg-cyan-50/70 text-[#1d4e5f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#1d4e5f] cursor-pointer">
-              <option value="TODOS">Todos los profesionales</option>
-              <option value="Lic. Lucía">Lic. Lucía</option>
-              <option value="Lic. Carolina">Lic. Carolina</option>
-              <option value="Lic. Tomás">Lic. Tomás</option>
-              <option value="Lic. Gabriel">Lic. Gabriel</option>
-            </select>
-
-            <label for="filtro-cobertura-sec" class="text-xs font-bold text-slate-700">🏥 Cobertura:</label>
-            <select id="filtro-cobertura-sec" onchange="renderizarAgendaCruzada(); renderizarDashboardObrasSociales();" class="text-xs font-bold border border-[#6b1d2f] bg-rose-50/70 text-[#6b1d2f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#6b1d2f] cursor-pointer">
-              <option value="TODAS">Todas las coberturas</option>
-            </select>
-
-            <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full">Sincronizado En Vivo</span>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
-                <th class="p-3">Día y Horario</th>
-                <th class="p-3">Especialidad</th>
-                <th class="p-3">Paciente (Datos & HCD)</th>
-                <th class="p-3">Sesiones Realizadas</th>
-                <th class="p-3">Profesional / Cobertura</th>
-                <th class="p-3">Recordatorio WhatsApp</th>
-                <th class="p-3">Estado del Turno</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-agenda-cruzada" class="divide-y divide-slate-100 text-xs">
-              <!-- Se renderiza dinámicamente desde JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 2. PANEL DE PROFESIONALES                  -->
-    <!-- ========================================== -->
-    <section id="panel-profesional" class="hidden space-y-6">
-      <div id="login-profesional" class="max-w-md mx-auto bg-white p-8 rounded-3xl border border-slate-200 shadow-md">
-        
-        <div class="text-center mb-6">
-          <div class="w-24 h-24 mx-auto rounded-full logo-marco-circular flex items-center justify-center p-1.5 mb-3 overflow-hidden">
-            <svg viewBox="0 0 220 220" class="w-full h-full">
-              <circle cx="110" cy="110" r="108" fill="#f8fafc"/>
-              <path d="M172 38 Q195 105 178 165 Q172 110 165 45 Z" fill="#c2185b"/>
-              <circle cx="155" cy="46" r="4.5" fill="#9ca3af"/>
-              <circle cx="158" cy="60" r="5.5" fill="#9ca3af"/>
-              <circle cx="160" cy="76" r="6.5" fill="#9ca3af"/>
-              <circle cx="161" cy="94" r="7" fill="#9ca3af"/>
-              <circle cx="160" cy="112" r="7.5" fill="#9ca3af"/>
-              <circle cx="158" cy="130" r="7" fill="#9ca3af"/>
-              <circle cx="155" cy="147" r="6" fill="#9ca3af"/>
-              <text x="20" y="122" font-family="Georgia, serif" font-weight="bold" font-size="45" fill="#0e5a73" letter-spacing="-1">CliniK</text>
-              <text x="110" y="146" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle">CONSULTORIO DE REHABILITACIÓN</text>
-              <text x="110" y="157" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle">Y SALUD FUNCIONAL</text>
-            </svg>
-          </div>
-          <h2 class="text-xl font-bold text-slate-800">Acceso a Profesionales</h2>
-          <p class="text-xs text-slate-500 mt-1">Ingresá para ver tus turnos sincronizados, Body Map doble cara y la Historia Clínica.</p>
-        </div>
-
-        <form onsubmit="ingresarProfesional(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Profesional</label>
-            <select id="select-profesional" class="w-full text-sm border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none">
-              <option value="Lic. Lucía">Lic. Lucía (Mañana 08:00 - 12:00)</option>
-              <option value="Lic. Carolina">Lic. Carolina (Tarde 13:00 - 20:00)</option>
-              <option value="Lic. Tomás">Lic. Tomás (Tarde 13:00 - 20:00)</option>
-              <option value="Lic. Gabriel">Lic. Gabriel (Quiropraxia / RPG / ATM - Calendario)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña</label>
-            <input type="password" id="input-pass" placeholder="••••••••" required class="w-full text-sm border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none" />
-          </div>
-          <button type="submit" class="w-full bg-[#1d4e5f] text-white font-bold text-sm py-3 rounded-xl shadow hover:bg-cyan-900 transition">Ingresar al Sistema</button>
-        </form>
-      </div>
-
-      <div id="contenido-profesional" class="hidden space-y-6">
-        
-        <div class="flex flex-wrap justify-between items-center bg-white p-4 rounded-3xl border border-slate-200 shadow-sm gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-20 h-20 rounded-full logo-marco-circular flex items-center justify-center p-1 flex-shrink-0 overflow-hidden">
-              <svg viewBox="0 0 220 220" class="w-full h-full">
-                <circle cx="110" cy="110" r="108" fill="#f8fafc"/>
-                <path d="M172 38 Q195 105 178 165 Q172 110 165 45 Z" fill="#c2185b"/>
-                <circle cx="155" cy="46" r="4.5" fill="#9ca3af"/>
-                <circle cx="158" cy="60" r="5.5" fill="#9ca3af"/>
-                <circle cx="160" cy="76" r="6.5" fill="#9ca3af"/>
-                <circle cx="161" cy="94" r="7" fill="#9ca3af"/>
-                <circle cx="160" cy="112" r="7.5" fill="#9ca3af"/>
-                <circle cx="158" cy="130" r="7" fill="#9ca3af"/>
-                <circle cx="155" cy="147" r="6" fill="#9ca3af"/>
-                <text x="20" y="122" font-family="Georgia, serif" font-weight="bold" font-size="45" fill="#0e5a73" letter-spacing="-1">CliniK</text>
-                <text x="110" y="146" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle">CONSULTORIO DE REHABILITACIÓN</text>
-                <text x="110" y="157" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle">Y SALUD FUNCIONAL</text>
-              </svg>
-            </div>
-            <div>
-              <h2 id="titulo-profesional-activo" class="text-lg font-extrabold text-[#1d4e5f]">Panel Profesional</h2>
-              <p class="text-xs text-slate-500">Turnos sincronizados en tiempo real, fichas guardadas por paciente, Body Map y Escala EVA</p>
-            </div>
-          </div>
-          <button onclick="cerrarSesionProfesional()" class="px-4 py-2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition">Cerrar Sesión</button>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b pb-3">
-            <h3 class="font-bold text-[#1d4e5f] text-sm flex items-center gap-2">
-              <span>📅 Mis Turnos Asignados (Sincronizados con Secretaría y Turnero)</span>
-            </h3>
-            <div class="flex items-center gap-2">
-              <label for="filtro-profesional-prof" class="text-xs font-bold text-slate-700">🩺 Ver agenda de:</label>
-              <select id="filtro-profesional-prof" onchange="cargarTurnosProfesional()" class="text-xs font-bold border border-[#1d4e5f] bg-cyan-50/70 text-[#1d4e5f] rounded-xl px-3 py-1.5 outline-none focus:ring-2 focus:ring-[#1d4e5f] cursor-pointer">
-                <option value="TODOS">Todos los profesionales</option>
-                <option value="Lic. Lucía">Lic. Lucía</option>
-                <option value="Lic. Carolina">Lic. Carolina</option>
-                <option value="Lic. Tomás">Lic. Tomás</option>
-                <option value="Lic. Gabriel">Lic. Gabriel</option>
-              </select>
-            </div>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
-                  <th class="p-3">Día y Horario</th>
-                  <th class="p-3">Paciente (HCD)</th>
-                  <th class="p-3">DNI & Teléfono</th>
-                  <th class="p-3">Sesiones</th>
-                  <th class="p-3">Especialidad</th>
-                </tr>
-              </thead>
-              <tbody id="tabla-turnos-profesional" class="divide-y divide-slate-100 text-xs"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Ficha Clínica Individual Guardada por Paciente -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-          <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 border-b pb-3">
-            <div>
-              <h3 class="font-bold text-slate-800 text-sm">🗺️ Ficha Clínica por Paciente — Body Map, EVA, Evolución y Alta</h3>
-              <p class="text-xs text-slate-500">Seleccioná el paciente para cargar o guardar su evolución, ejercicios, alta y puntos en la silueta.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <label for="select-paciente-ficha" class="text-xs font-bold text-[#1d4e5f]">👤 Paciente:</label>
-              <select id="select-paciente-ficha" onchange="cargarFichaPacienteSeleccionado(this.value)" class="text-xs font-bold border border-[#1d4e5f] bg-cyan-50/70 text-[#1d4e5f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#1d4e5f] cursor-pointer">
-                <!-- Se completa dinámicamente -->
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="space-y-2">
-              <p class="text-center font-bold text-xs text-[#1d4e5f] bg-slate-100 py-1 rounded-lg">VISTA DE FRENTE</p>
-              <div id="body-map-frente" onclick="marcarBodyMap(event, 'frente')" class="relative bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl h-80 flex flex-col items-center justify-center cursor-crosshair overflow-hidden select-none">
-                <svg class="h-64 opacity-40 pointer-events-none" viewBox="0 0 100 200" fill="none" stroke="#1d4e5f" stroke-width="2">
-                  <circle cx="50" cy="22" r="12" />
-                  <path d="M50 34 L50 110 M25 50 L75 50 M25 50 L20 110 M75 50 L80 110 M50 110 L38 185 M50 110 L62 185" />
-                </svg>
-                <div id="puntos-frente-container"></div>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-slate-100 px-3 py-1 rounded-lg">
-                <p class="font-bold text-xs text-[#6b1d2f]">VISTA DE ESPALDAS</p>
-                <button onclick="limpiarBodyMaps()" class="text-[11px] text-rose-700 hover:underline font-semibold">Limpiar Puntos</button>
-              </div>
-              <div id="body-map-espalda" onclick="marcarBodyMap(event, 'espalda')" class="relative bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl h-80 flex flex-col items-center justify-center cursor-crosshair overflow-hidden select-none">
-                <svg class="h-64 opacity-40 pointer-events-none" viewBox="0 0 100 200" fill="none" stroke="#6b1d2f" stroke-width="2">
-                  <circle cx="50" cy="22" r="12" />
-                  <path d="M50 34 L50 110 M25 50 L75 50 M25 50 L20 110 M75 50 L80 110 M50 110 L38 185 M50 110 L62 185" />
-                </svg>
-                <div id="puntos-espalda-container"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
-            <div class="space-y-4">
-              <h4 class="font-bold text-xs text-slate-800">📈 Escala Visual Analógica (EVA - Dolor)</h4>
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs font-bold">
-                  <span class="text-emerald-700">0 - Sin Dolor</span>
-                  <span id="eva-valor-label" class="text-base text-[#6b1d2f] font-black">5 / 10 (Moderado)</span>
-                  <span class="text-rose-700">10 - Dolor Extremo</span>
-                </div>
-                <input type="range" id="rango-eva" min="0" max="10" value="5" oninput="actualizarEva(this.value)" class="w-full accent-[#6b1d2f] cursor-pointer" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Patología Derivada por Médico</label>
-                  <input type="text" id="input-patologia-medica" placeholder="Ej: Hernia L4-L5" class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">🏁 Indicación de Alta / Continuidad</label>
-                  <select id="select-estado-alta" class="w-full border rounded-xl p-2.5 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-[#1d4e5f]">
-                    <option value="En tratamiento activo">En tratamiento activo</option>
-                    <option value="Alta kinésica / funcional">Alta kinésica / funcional</option>
-                    <option value="Continuidad con nueva orden">Continuidad con nueva orden</option>
-                    <option value="Control con médico derivante">Control con médico derivante</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">📝 Observaciones de Evolución Clínica</label>
-                <textarea id="input-evolucion-clinica" rows="3" placeholder="Ej: Mejoría progresiva del rango articular, menor dolor nocturno y tolerancia adecuada a cargas..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]"></textarea>
-              </div>
-            </div>
-
-            <div class="space-y-4 flex flex-col justify-between">
-              <div class="space-y-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">📁 Enlace o Archivo de Estudios (RX / RMN)</label>
-                  <input type="url" id="input-link-estudios" placeholder="Pegá enlace de Drive / Dropbox..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">🏋️ Plan de Ejercicios Domiciliarios</label>
-                  <textarea id="input-ejercicios-domiciliarios" rows="3" placeholder="Ej: Movilidad suave 2 veces al día, elongación isquiotibial 3x30s, evitar flexión forzada..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:ring-2 focus:ring-[#1d4e5f]"></textarea>
-                </div>
-              </div>
-              <button onclick="guardarFichaCompleta()" class="w-full bg-[#6b1d2f] text-white font-bold text-sm py-3 rounded-xl shadow hover:bg-rose-900 transition">Guardar Ficha del Paciente & Sincronizar ✓</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Buscador HCD Profesionales + WhatsApp + Exportar / Imprimir PDF -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <h3 class="font-bold text-[#1d4e5f] text-sm">🔍 Buscador Universal de Historia Clínica del Paciente</h3>
-          <div class="flex gap-2">
-            <input type="text" id="input-buscar-paciente-prof" placeholder="Ingrese nombre del paciente (Ej: Carlos Gómez)..." class="flex-1 text-xs border rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#1d4e5f]" />
-            <button onclick="buscarHistorialPaciente('prof')" class="px-4 py-2 bg-[#1d4e5f] text-white font-bold text-xs rounded-xl shadow">Buscar</button>
-          </div>
-          <div id="resultado-busqueda-paciente-prof" class="hidden bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3 text-xs">
-            <div class="flex flex-wrap justify-between items-center border-b pb-2 gap-2">
-              <p class="font-black text-sm text-[#1d4e5f]" id="res-nombre-prof">-</p>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 bg-rose-100 text-[#6b1d2f] font-bold rounded-full" id="res-cobertura-prof">-</span>
-                <button onclick="enviarResumenWhatsapp('prof')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm text-[11px] transition flex items-center gap-1">
-                  <span>💬</span> Enviar por WhatsApp
-                </button>
-                <button onclick="exportarResumenHcdPdf()" class="px-3 py-1 bg-[#1d4e5f] hover:bg-cyan-900 text-white font-bold rounded-xl shadow-sm text-[11px] transition flex items-center gap-1">
-                  <span>📄</span> Imprimir / Exportar PDF
-                </button>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <p>🪪 <strong>DNI:</strong> <span id="res-dni-prof">-</span></p>
-              <p>📱 <strong>Teléfono:</strong> <span id="res-tel-prof">-</span></p>
-              <p>🩺 <strong>Patología:</strong> <span id="res-patologia-prof">-</span></p>
-              <p>📋 <strong>Sesiones / Turno:</strong> <span id="res-sesiones-prof">-</span></p>
-              <p>🏁 <strong>Estado / Alta:</strong> <span id="res-alta-prof" class="font-bold text-[#1d4e5f]">-</span></p>
-              <p>💰 <strong>Estado Administrativo:</strong> <span id="res-deuda-prof" class="font-bold">-</span></p>
-            </div>
-          </div>
-
-          <!-- Plantilla limpia exclusiva para Imprimir / Guardar como PDF -->
-          <div id="resumen-impresion-hcd" class="hidden bg-white border border-slate-300 p-6 rounded-2xl space-y-4 text-xs text-slate-800">
-            <div class="flex justify-between items-start border-b-2 border-[#1d4e5f] pb-3">
-              <div>
-                <h4 class="text-lg font-black text-[#1d4e5f]">CliniK — Resumen de Historia Clínica</h4>
-                <p class="text-[11px] text-slate-500">Consultorio de Rehabilitación y Salud Funcional · San Lorenzo 2826, Santa Fe Capital</p>
-              </div>
-              <div class="text-right text-[11px] text-slate-600">
-                <p><strong>Fecha de emisión:</strong> <span id="print-fecha">-</span></p>
-                <p><strong>Profesional:</strong> <span id="print-profesional">-</span></p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-              <p><strong>Paciente:</strong> <span id="print-nombre">-</span></p>
-              <p><strong>DNI:</strong> <span id="print-dni">-</span></p>
-              <p><strong>Teléfono:</strong> <span id="print-tel">-</span></p>
-              <p><strong>Cobertura / Obra Social:</strong> <span id="print-cobertura">-</span></p>
-              <p><strong>Avance de Sesiones:</strong> <span id="print-sesiones">-</span></p>
-              <p><strong>Estado / Alta:</strong> <span id="print-alta">-</span></p>
-              <p class="sm:col-span-2"><strong>Estado Administrativo:</strong> <span id="print-deuda">-</span></p>
-            </div>
-
-            <div class="space-y-2 border-t border-slate-200 pt-3">
-              <p><strong>Diagnóstico / Patología Registrada:</strong> <span id="print-patologia">-</span></p>
-              <p><strong>Patología Derivada por Médico:</strong> <span id="print-patologia-medica">-</span></p>
-              <p><strong>Afección / Síntoma Principal:</strong> <span id="print-afeccion">-</span></p>
-              <p><strong>Escala Visual Analógica (EVA):</strong> <span id="print-eva">-</span></p>
-              <p><strong>Puntos Marcados en Body Map:</strong> <span id="print-bodymap">-</span></p>
-              <p><strong>Enlace / Estudios Adjuntos:</strong> <span id="print-estudios">-</span></p>
-              <p><strong>Observaciones de Evolución Clínica:</strong> <span id="print-evolucion">-</span></p>
-              <p><strong>Plan de Ejercicios Domiciliarios:</strong> <span id="print-ejercicios">-</span></p>
-            </div>
-
-            <div class="pt-6 border-t border-slate-200 flex justify-between items-end text-[11px] text-slate-500">
-              <span>Informe generado para médico derivante y seguimiento clínico.</span>
-              <span class="font-semibold text-slate-700">Firma y sello profesional: ______________________</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 3. TURNERO PACIENTES                       -->
-    <!-- ========================================== -->
-    <section id="panel-paciente" class="hidden space-y-6">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
-        
-        <div class="bg-gradient-to-br from-[#1d4e5f] via-[#173f4d] to-[#6b1d2f] pt-8 pb-14 px-6 text-center relative">
-          <span class="inline-block px-3.5 py-1 bg-white/15 backdrop-blur-sm text-white border border-white/25 text-xs font-bold rounded-full tracking-wide">
-            Turnero Online Oficial
-          </span>
-        </div>
-
-        <div class="px-6 md:px-10 pb-8 -mt-12 relative space-y-6">
-          
-          <div class="text-center space-y-3">
-            <div class="w-28 h-28 mx-auto rounded-full logo-marco-circular flex items-center justify-center p-1.5 hover:scale-105 transition duration-300 overflow-hidden">
-              <svg viewBox="0 0 220 220" class="w-full h-full">
-                <defs>
-                  <radialGradient id="bgGradPac" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="100%" stop-color="#e5e7eb"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="110" cy="110" r="108" fill="url(#bgGradPac)"/>
-                <path d="M172 38 Q195 105 178 165 Q172 110 165 45 Z" fill="#c2185b"/>
-                <circle cx="155" cy="46" r="4.5" fill="#9ca3af"/>
-                <circle cx="158" cy="60" r="5.5" fill="#9ca3af"/>
-                <circle cx="160" cy="76" r="6.5" fill="#9ca3af"/>
-                <circle cx="161" cy="94" r="7" fill="#9ca3af"/>
-                <circle cx="160" cy="112" r="7.5" fill="#9ca3af"/>
-                <circle cx="158" cy="130" r="7" fill="#9ca3af"/>
-                <circle cx="155" cy="147" r="6" fill="#9ca3af"/>
-                <circle cx="146" cy="52" r="2.2" fill="#9ca3af"/>
-                <circle cx="148" cy="68" r="2.5" fill="#9ca3af"/>
-                <circle cx="149" cy="85" r="2.8" fill="#9ca3af"/>
-                <circle cx="149" cy="103" r="3" fill="#9ca3af"/>
-                <circle cx="147" cy="121" r="2.8" fill="#9ca3af"/>
-                <circle cx="144" cy="138" r="2.5" fill="#9ca3af"/>
-                <text x="20" y="122" font-family="Georgia, serif" font-weight="bold" font-size="45" fill="#0e5a73" letter-spacing="-1">CliniK</text>
-                <text x="110" y="146" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle" letter-spacing="0.4">CONSULTORIO DE REHABILITACIÓN</text>
-                <text x="110" y="157" font-family="Arial, sans-serif" font-weight="800" font-size="7.8" fill="#4b5563" text-anchor="middle" letter-spacing="0.4">Y SALUD FUNCIONAL</text>
-              </svg>
-            </div>
-
-            <h2 class="text-2xl md:text-3xl font-black text-[#1d4e5f] tracking-tight">Reservá tu Turno</h2>
-
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-2.5 pt-1">
-              <a href="https://maps.google.com/?q=San+Lorenzo+2826+Santa+Fe+Capital" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-cyan-50/90 hover:bg-cyan-100 text-[#1d4e5f] px-4 py-2 rounded-xl border border-cyan-200 font-semibold text-xs transition shadow-sm">
-                <span class="text-base">📍</span>
-                <span><strong>San Lorenzo 2826</strong>, Santa Fe Capital</span>
-              </a>
-              <a href="https://instagram.com/clinik.salud" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-rose-50/90 hover:bg-rose-100 text-[#6b1d2f] px-4 py-2 rounded-xl border border-rose-200 font-semibold text-xs transition shadow-sm">
-                <span class="text-base">📸</span>
-                <span><strong>Instagram:</strong> @clinik.salud</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="space-y-4 pt-3 border-t border-slate-100">
-            
-            <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80 space-y-3.5">
-              <p class="text-xs font-extrabold text-[#1d4e5f] uppercase tracking-wider flex items-center gap-1.5">
-                <span>👤</span> Datos del Paciente (Se sincronizan con tu Historia Clínica)
-              </p>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre y Apellido Completo *</label>
-                <input type="text" id="input-nombre-paciente" placeholder="Ej: Juan Pérez" class="w-full text-sm bg-white border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none font-medium transition" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">DNI *</label>
-                  <input type="text" id="input-dni-paciente" placeholder="Ej: 34.567.890" class="w-full text-sm bg-white border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none font-medium transition" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Teléfono / WhatsApp *</label>
-                  <input type="tel" id="input-tel-paciente" placeholder="Ej: 342 512-3456" class="w-full text-sm bg-white border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none font-medium transition" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Modalidad
+                <span>🏥 <strong>Cobertura:</strong> <span id="res-cobertura-sec" class="font-bold text
