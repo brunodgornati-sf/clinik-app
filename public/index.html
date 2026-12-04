@@ -120,7 +120,52 @@
         <div class="text-center sm:text-left">
           <span class="px-2.5 py-0.5 bg-cyan-50 text-[#1d4e5f] border border-cyan-200 rounded-full text-[11px] font-bold">Administración Central</span>
           <h2 class="text-lg font-extrabold text-[#1d4e5f] mt-1">Panel de Gestión - Secretaría & Recepción</h2>
-          <p class="text-xs text-slate-500">Agendamiento manual, control de caja, estampillas, fichaje del staff e historias clínicas sincronizadas.</p>
+          <p class="text-xs text-slate-500">Dashboard de obras sociales, agendamiento manual, control de caja, estampillas e historias clínicas sincronizadas.</p>
+        </div>
+      </div>
+
+      <!-- DASHBOARD DE OBRAS SOCIALES ATENDIDAS (EN VIVO) -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 border-b pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-[#1d4e5f] text-sm uppercase tracking-wider">🏥 Dashboard de Obras Sociales Atendidas</h3>
+              <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-extrabold rounded-full">Actualización en Vivo</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Se actualiza automáticamente al cargar nuevos pacientes desde Recepción o el Turnero Online. Hacé clic en una cobertura para filtrar la agenda.</p>
+          </div>
+          <button onclick="resetearFiltroCobertura()" id="btn-limpiar-cobertura" class="hidden px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+            ✕ Ver todas las coberturas
+          </button>
+        </div>
+
+        <!-- KPIs Resumen -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-cyan-50/70 border border-cyan-200/80 p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold text-[#1d4e5f] uppercase">Total Pacientes / Turnos</p>
+            <p id="kpi-total-atenciones" class="text-2xl font-black text-[#1d4e5f] mt-1">0</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Sincronizados en agenda</p>
+          </div>
+          <div class="bg-rose-50/70 border border-rose-200/80 p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold text-[#6b1d2f] uppercase">Obras Sociales / Coberturas</p>
+            <p id="kpi-total-coberturas" class="text-2xl font-black text-[#6b1d2f] mt-1">0</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Con atenciones registradas</p>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-200/80 p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold text-emerald-800 uppercase">Atención Obra Social</p>
+            <p id="kpi-total-os" class="text-2xl font-black text-emerald-800 mt-1">0</p>
+            <p id="kpi-pct-os" class="text-[11px] text-emerald-700 font-semibold mt-0.5">0% del total</p>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200/80 p-3.5 rounded-2xl">
+            <p class="text-[11px] font-bold text-amber-800 uppercase">Atención Particular</p>
+            <p id="kpi-total-particular" class="text-2xl font-black text-amber-800 mt-1">0</p>
+            <p id="kpi-pct-particular" class="text-[11px] text-amber-700 font-semibold mt-0.5">0% del total</p>
+          </div>
+        </div>
+
+        <!-- Desglose por Obra Social -->
+        <div id="dashboard-obras-sociales-lista" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Se renderiza dinámicamente en vivo -->
         </div>
       </div>
 
@@ -129,7 +174,7 @@
         <div class="flex justify-between items-center border-b pb-3">
           <div>
             <h3 class="font-bold text-[#1d4e5f] text-sm">➕ Carga Manual de Turno en Recepción</h3>
-            <p class="text-xs text-slate-500">Agendá un paciente de forma presencial o telefónica y sincronizalo al instante con la agenda y su historia clínica</p>
+            <p class="text-xs text-slate-500">Agendá un paciente de forma presencial o telefónica y sincronizalo al instante con la agenda, el dashboard y su historia clínica</p>
           </div>
           <span class="px-2.5 py-1 bg-amber-100 text-amber-800 font-bold text-[10px] rounded-full">Acceso Rápido Secretaría</span>
         </div>
@@ -366,15 +411,15 @@
         </div>
       </div>
 
-      <!-- Agenda Cruzada Dinámica con Filtro por Profesional y Alerta Última Sesión -->
+      <!-- Agenda Cruzada Dinámica con Filtro por Profesional y Cobertura -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 border-b pb-4">
           <div>
             <h2 class="text-lg font-bold text-[#1d4e5f]">Agenda Cruzada en Tiempo Real & Recordatorios</h2>
-            <p class="text-xs text-slate-500">Filtrá por profesional, visualizá alertas de última sesión y enviá recordatorios por WhatsApp</p>
+            <p class="text-xs text-slate-500">Filtrá por profesional o cobertura, visualizá alertas de última sesión y enviá recordatorios por WhatsApp</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <label for="filtro-profesional-sec" class="text-xs font-bold text-slate-700">🩺 Filtrar Profesional:</label>
+            <label for="filtro-profesional-sec" class="text-xs font-bold text-slate-700">🩺 Profesional:</label>
             <select id="filtro-profesional-sec" onchange="renderizarAgendaCruzada()" class="text-xs font-bold border border-[#1d4e5f] bg-cyan-50/70 text-[#1d4e5f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#1d4e5f] cursor-pointer">
               <option value="TODOS">Todos los profesionales</option>
               <option value="Lic. Lucía">Lic. Lucía</option>
@@ -382,6 +427,12 @@
               <option value="Lic. Tomás">Lic. Tomás</option>
               <option value="Lic. Gabriel">Lic. Gabriel</option>
             </select>
+
+            <label for="filtro-cobertura-sec" class="text-xs font-bold text-slate-700">🏥 Cobertura:</label>
+            <select id="filtro-cobertura-sec" onchange="renderizarAgendaCruzada(); renderizarDashboardObrasSociales();" class="text-xs font-bold border border-[#6b1d2f] bg-rose-50/70 text-[#6b1d2f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#6b1d2f] cursor-pointer">
+              <option value="TODAS">Todas las coberturas</option>
+            </select>
+
             <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full">Sincronizado En Vivo</span>
           </div>
         </div>
@@ -761,822 +812,4 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Modalidad de Atención *</label>
-                  <select id="select-tipo-cobertura" onchange="toggleObraSocialInput()" class="w-full text-sm bg-white border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none font-medium">
-                    <option value="Obra Social">🏥 Obra Social / Prepaga</option>
-                    <option value="Particular">💳 Particular</option>
-                  </select>
-                </div>
-                <div id="contenedor-nombre-obra-social">
-                  <label class="block text-xs font-bold text-slate-700 mb-1">¿Cuál Obra Social? *</label>
-                  <input type="text" id="input-obra-social-nombre" placeholder="Ej: IAPOS, OSDE, Swiss Medical..." class="w-full text-sm bg-white border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none font-medium transition" />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Especialidad</label>
-              <select id="select-especialidad" onchange="renderizarGrillaTurnos()" class="w-full text-sm bg-white border border-slate-300 rounded-xl p-3 focus:ring-2 focus:ring-[#1d4e5f] outline-none font-semibold text-[#1d4e5f]">
-                <option value="convencional">Kinesiología Convencional (L-V 8-12h y 13-20h)</option>
-                <option value="quiropraxia">Quiropraxia (L-V 8-10h y L/M/V 15-21h)</option>
-                <option value="rpg">RPG / ATM (L-V 8-10h y L/M/V 15-21h)</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">Elegí un Horario en la Grilla Disponible (Clic en la tarjeta):</label>
-              <div id="grilla-turnos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto p-2.5 border border-slate-200 rounded-2xl bg-slate-50"></div>
-              <input type="hidden" id="turno-seleccionado-id" value="" />
-            </div>
-
-            <div class="bg-gradient-to-r from-rose-50/80 to-cyan-50/80 border border-slate-200 p-4 rounded-2xl space-y-3 text-xs">
-              <div class="flex justify-between items-center border-b border-slate-200/80 pb-2">
-                <span class="font-bold text-slate-700">Monto de Seña Requerido:</span>
-                <span id="monto-seña-display" class="text-xl font-black text-[#6b1d2f]">$3.000</span>
-              </div>
-              <p class="text-slate-700"><strong>Alias de Transferencia:</strong> <span class="font-mono font-bold bg-white px-2.5 py-1 rounded-lg border border-slate-200 text-[#1d4e5f] select-all">clinica.donadio</span> <span class="text-slate-500 block sm:inline mt-1 sm:mt-0">(Titular: Donadio Hugo Gabriel)</span></p>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Adjuntar comprobante de transferencia *</label>
-                <input type="file" id="input-comprobante" class="w-full text-xs text-slate-600 bg-white p-1.5 rounded-xl border border-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-[#1d4e5f] file:text-white cursor-pointer" />
-              </div>
-            </div>
-
-            <button onclick="confirmarReservaConSeña()" class="w-full bg-gradient-to-r from-[#6b1d2f] to-[#8f243d] hover:from-[#561625] hover:to-[#6b1d2f] text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-rose-900/20 transition transform active:scale-[0.99]">
-              Confirmar Reserva y Sincronizar con CliniK ✓
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400 mt-auto">
-    CliniK - Consultorio de Rehabilitación y Salud Funcional | San Lorenzo 2826, Santa Fe Capital
-  </footer>
-
-  <script>
-    let cupos = {
-      convencional: [
-        { id: 'c_lun_1', horario: 'Lunes - 08:00 a 08:50 hs', profesional: 'Lic. Lucía', ocupados: 2, max: 4 },
-        { id: 'c_lun_2', horario: 'Lunes - 13:00 a 13:50 hs', profesional: 'Lic. Carolina', ocupados: 1, max: 4 },
-        { id: 'c_mie_1', horario: 'Miércoles - 08:00 a 08:50 hs', profesional: 'Lic. Lucía', ocupados: 3, max: 4 }
-      ],
-      quiropraxia: [
-        { id: 'q_lun_1', horario: 'Lunes - 08:00 a 08:30 hs', profesional: 'Lic. Gabriel', ocupados: 1, max: 1 },
-        { id: 'q_lun_2', horario: 'Lunes - 15:00 a 15:30 hs', profesional: 'Lic. Gabriel', ocupados: 0, max: 1 }
-      ],
-      rpg: [
-        { id: 'r_lun_1', horario: 'Lunes - 08:00 a 08:50 hs', profesional: 'Lic. Gabriel', ocupados: 0, max: 1 }
-      ]
-    };
-
-    let basePacientes = {
-      "carlos gómez": {
-        nombreDisplay: "Carlos Gómez",
-        dni: "28.450.112",
-        telefono: "3424112233",
-        cobertura: "OSDE 210",
-        patologia: "Tendinitis rotuliana crónica D",
-        afeccion: "Dolor en rodilla al subir escaleras",
-        sesiones: "8 / 10 sesiones",
-        estadoDeuda: "✓ Al día (Seña $3.000)",
-        fichaClinica: {
-          eva: 4,
-          patologiaMedica: "Tendinopatía rotuliana derecha",
-          estadoAlta: "En tratamiento activo",
-          evolucion: "Disminución del dolor en apoyo monopodal y mejor control excéntrico.",
-          ejercicios: "Sentadilla isométrica en pared 3x30s y elongación cuádriceps diaria.",
-          linkEstudios: "",
-          puntosFrente: [],
-          puntosEspalda: []
-        }
-      },
-      "marcos paz": {
-        nombreDisplay: "Marcos Paz",
-        dni: "31.908.445",
-        telefono: "3425998877",
-        cobertura: "IAPOS",
-        patologia: "Hernia Discal L5-S1",
-        afeccion: "Lumbalgia irradiada",
-        sesiones: "3 / 5 sesiones",
-        estadoDeuda: "⚠️ Debe Estampilla ($4.500)",
-        fichaClinica: {
-          eva: 6,
-          patologiaMedica: "Protrusión / Hernia L5-S1",
-          estadoAlta: "En tratamiento activo",
-          evolucion: "Menor irradiación glútea; se trabaja estabilización lumbo-pélvica.",
-          ejercicios: "Báscula pélvica suave y caminata corta diaria sin dolor.",
-          linkEstudios: "",
-          puntosFrente: [],
-          puntosEspalda: []
-        }
-      },
-      "maría páez": {
-        nombreDisplay: "María Páez",
-        dni: "35.120.789",
-        telefono: "3426120099",
-        cobertura: "Particular",
-        patologia: "Cervicobraquialgia",
-        afeccion: "Parestesia en miembro superior",
-        sesiones: "10 / 10 sesiones",
-        estadoDeuda: "❌ Debe Sesión y Estampilla",
-        fichaClinica: {
-          eva: 2,
-          patologiaMedica: "Cervicobraquialgia resuelta parcialmente",
-          estadoAlta: "Control con médico derivante",
-          evolucion: "Completó el ciclo de 10 sesiones con franca mejoría de síntomas.",
-          ejercicios: "Movilidad cervical suave y pausas activas cada 60 minutos.",
-          linkEstudios: "",
-          puntosFrente: [],
-          puntosEspalda: []
-        }
-      }
-    };
-
-    let turnosAgendados = [
-      {
-        horario: "Lunes - 08:00 a 08:50 hs",
-        especialidad: "Kinesiología Convencional",
-        pacienteKey: "carlos gómez",
-        profesional: "Lic. Lucía",
-        estado: "espera",
-        obs: "Seña $3.000"
-      },
-      {
-        horario: "Lunes - 08:00 a 08:30 hs",
-        especialidad: "Quiropraxia",
-        pacienteKey: "marcos paz",
-        profesional: "Lic. Gabriel",
-        estado: "en-atencion",
-        obs: "Debe Estampilla IAPOS ⚠️"
-      },
-      {
-        horario: "Martes - 14:00 a 14:50 hs",
-        especialidad: "Kinesiología Convencional",
-        pacienteKey: "maría páez",
-        profesional: "Lic. Carolina",
-        estado: "espera",
-        obs: "Cierra ciclo de 10 sesiones"
-      }
-    ];
-
-    let totalConvencional = 9000;
-    let countConvencional = 3;
-    let totalEspecial = 20000;
-    let countEspecial = 1;
-    let profesionalActivo = "";
-    let pacienteFichaActivaKey = "carlos gómez";
-    let ultimoPacienteConsultadoKey = "";
-
-    function asegurarFichaPaciente(key) {
-      if (!basePacientes[key]) return null;
-      if (!basePacientes[key].fichaClinica) {
-        basePacientes[key].fichaClinica = {
-          eva: 5,
-          patologiaMedica: "",
-          estadoAlta: "En tratamiento activo",
-          evolucion: "",
-          ejercicios: "",
-          linkEstudios: "",
-          puntosFrente: [],
-          puntosEspalda: []
-        };
-      }
-      return basePacientes[key].fichaClinica;
-    }
-
-    function poblarSelectorPacientesFicha(seleccionarKey) {
-      const sel = document.getElementById('select-paciente-ficha');
-      if (!sel) return;
-      const keys = Object.keys(basePacientes);
-      sel.innerHTML = '';
-      keys.forEach(k => {
-        const opt = document.createElement('option');
-        opt.value = k;
-        opt.innerText = `${basePacientes[k].nombreDisplay} (${basePacientes[k].sesiones})`;
-        sel.appendChild(opt);
-      });
-      if (seleccionarKey && basePacientes[seleccionarKey]) {
-        pacienteFichaActivaKey = seleccionarKey;
-      } else if (!basePacientes[pacienteFichaActivaKey] && keys.length > 0) {
-        pacienteFichaActivaKey = keys[0];
-      }
-      sel.value = pacienteFichaActivaKey;
-      cargarFichaPacienteSeleccionado(pacienteFichaActivaKey);
-    }
-
-    function renderizarPuntosBodyMap(puntosFrente, puntosEspalda) {
-      const contFrente = document.getElementById('puntos-frente-container');
-      const contEspalda = document.getElementById('puntos-espalda-container');
-      contFrente.innerHTML = '';
-      contEspalda.innerHTML = '';
-
-      (puntosFrente || []).forEach(pt => {
-        const div = document.createElement('div');
-        div.className = "absolute w-4 h-4 bg-[#1d4e5f] rounded-full border-2 border-white shadow-lg -ml-2 -mt-2 pointer-events-none";
-        div.style.left = pt.x + 'px';
-        div.style.top = pt.y + 'px';
-        contFrente.appendChild(div);
-      });
-
-      (puntosEspalda || []).forEach(pt => {
-        const div = document.createElement('div');
-        div.className = "absolute w-4 h-4 bg-[#6b1d2f] rounded-full border-2 border-white shadow-lg -ml-2 -mt-2 pointer-events-none";
-        div.style.left = pt.x + 'px';
-        div.style.top = pt.y + 'px';
-        contEspalda.appendChild(div);
-      });
-    }
-
-    function cargarFichaPacienteSeleccionado(key) {
-      if (!basePacientes[key]) return;
-      pacienteFichaActivaKey = key;
-      const ficha = asegurarFichaPaciente(key);
-
-      const evaVal = ficha.eva ?? 5;
-      document.getElementById('rango-eva').value = evaVal;
-      actualizarEva(evaVal);
-      document.getElementById('input-patologia-medica').value = ficha.patologiaMedica || "";
-      document.getElementById('select-estado-alta').value = ficha.estadoAlta || "En tratamiento activo";
-      document.getElementById('input-evolucion-clinica').value = ficha.evolucion || "";
-      document.getElementById('input-link-estudios').value = ficha.linkEstudios || "";
-      document.getElementById('input-ejercicios-domiciliarios').value = ficha.ejercicios || "";
-
-      renderizarPuntosBodyMap(ficha.puntosFrente, ficha.puntosEspalda);
-    }
-
-    function esUltimaSesion(textoSesiones) {
-      if (!textoSesiones) return false;
-      const match = textoSesiones.match(/(\d+)\s*\/\s*(\d+)/);
-      if (!match) return false;
-      const actual = parseInt(match[1], 10);
-      const total = parseInt(match[2], 10);
-      return total > 0 && actual >= total;
-    }
-
-    function formatearTextoSesiones(raw) {
-      const limpio = (raw || "1 / 10").trim();
-      return /sesi[oó]n/i.test(limpio) ? limpio : `${limpio} sesiones`;
-    }
-
-    function badgeSesionesHtml(textoSesiones) {
-      const texto = formatearTextoSesiones(textoSesiones);
-      if (esUltimaSesion(texto)) {
-        return `
-          <div class="inline-flex flex-col items-start gap-1">
-            <span class="px-2.5 py-1 bg-rose-100 text-rose-800 border border-rose-300 font-extrabold rounded-lg text-xs animate-pulse">
-              🚨 ${texto}
-            </span>
-            <span class="px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 font-bold rounded text-[10px]">
-              ⚠️ Última sesión — Renovar orden
-            </span>
-          </div>
-        `;
-      }
-      return `
-        <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold rounded-lg text-xs">
-          📊 ${texto}
-        </span>
-      `;
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderizarAgendaCruzada();
-      renderizarGrillaTurnos();
-      poblarSelectorPacientesFicha("carlos gómez");
-    });
-
-    function seleccionarRol(rol) {
-      document.getElementById('panel-secretaria').classList.add('hidden');
-      document.getElementById('panel-profesional').classList.add('hidden');
-      document.getElementById('panel-paciente').classList.add('hidden');
-
-      document.getElementById('btn-rol-secretaria').className = "px-3.5 py-2 text-xs font-bold rounded-xl text-slate-300 hover:text-white transition";
-      document.getElementById('btn-rol-profesional').className = "px-3.5 py-2 text-xs font-bold rounded-xl text-slate-300 hover:text-white transition";
-      document.getElementById('btn-rol-paciente').className = "px-3.5 py-2 text-xs font-bold rounded-xl text-slate-300 hover:text-white transition";
-
-      if (rol === 'secretaria') {
-        document.getElementById('panel-secretaria').classList.remove('hidden');
-        document.getElementById('btn-rol-secretaria').className = "px-3.5 py-2 text-xs font-bold rounded-xl bg-[#6b1d2f] text-white shadow-md transition";
-        renderizarAgendaCruzada();
-        if (ultimoPacienteConsultadoKey && !document.getElementById('resultado-busqueda-paciente-sec').classList.contains('hidden')) {
-          buscarHistorialPaciente('sec');
-        }
-      } else if (rol === 'profesional') {
-        document.getElementById('panel-profesional').classList.remove('hidden');
-        document.getElementById('btn-rol-profesional').className = "px-3.5 py-2 text-xs font-bold rounded-xl bg-[#1d4e5f] text-white shadow-md transition";
-        poblarSelectorPacientesFicha(pacienteFichaActivaKey);
-        if (profesionalActivo) cargarTurnosProfesional();
-      } else if (rol === 'paciente') {
-        document.getElementById('panel-paciente').classList.remove('hidden');
-        document.getElementById('btn-rol-paciente').className = "px-3.5 py-2 text-xs font-bold rounded-xl bg-emerald-700 text-white shadow-md transition";
-        renderizarGrillaTurnos();
-      }
-    }
-
-    function toggleObraSocialInput() {
-      const tipo = document.getElementById('select-tipo-cobertura').value;
-      const contenedor = document.getElementById('contenedor-nombre-obra-social');
-      if (tipo === 'Particular') {
-        contenedor.classList.add('opacity-40', 'pointer-events-none');
-        document.getElementById('input-obra-social-nombre').value = '';
-      } else {
-        contenedor.classList.remove('opacity-40', 'pointer-events-none');
-      }
-    }
-
-    function guardarTurnoManualSecretaria() {
-      const nombre = document.getElementById('manual-nombre').value.trim();
-      const dni = document.getElementById('manual-dni').value.trim();
-      const tel = document.getElementById('manual-tel').value.trim();
-      const cobertura = document.getElementById('manual-cobertura').value.trim();
-      const especialidad = document.getElementById('manual-especialidad').value;
-      const horario = document.getElementById('manual-horario').value.trim();
-      const profesional = document.getElementById('manual-profesional').value;
-      const sesionesTexto = formatearTextoSesiones(document.getElementById('manual-sesiones').value);
-
-      if (!nombre || !dni || !tel || !cobertura || !horario) {
-        alert("Por favor completá todos los campos obligatorios para el agendamiento manual.");
-        return;
-      }
-
-      const keyPaciente = nombre.toLowerCase();
-      const telClean = tel.replace(/\D/g,'');
-
-      basePacientes[keyPaciente] = {
-        nombreDisplay: nombre,
-        dni: dni,
-        telefono: telClean,
-        cobertura: cobertura,
-        patologia: "Evaluación inicial en recepción",
-        afeccion: "Turno agendado por Secretaría",
-        sesiones: sesionesTexto,
-        estadoDeuda: "⚠️ Pendiente de seña/pago en recepción",
-        fichaClinica: {
-          eva: 5,
-          patologiaMedica: "",
-          estadoAlta: "En tratamiento activo",
-          evolucion: "",
-          ejercicios: "",
-          linkEstudios: "",
-          puntosFrente: [],
-          puntosEspalda: []
-        }
-      };
-
-      turnosAgendados.unshift({
-        horario: horario,
-        especialidad: especialidad,
-        pacienteKey: keyPaciente,
-        profesional: profesional,
-        estado: "espera",
-        obs: esUltimaSesion(sesionesTexto) ? "⚠️ Última sesión del ciclo" : "Agendado en Recepción 📋"
-      });
-
-      poblarSelectorPacientesFicha(keyPaciente);
-      renderizarAgendaCruzada();
-      if (profesionalActivo) cargarTurnosProfesional();
-
-      alert(`¡Turno manual guardado con éxito para ${nombre}!\n\nAsignado a ${profesional} (${horario} - ${sesionesTexto}). Sincronizado con la agenda y su Historia Clínica.`);
-
-      document.getElementById('manual-nombre').value = '';
-      document.getElementById('manual-dni').value = '';
-      document.getElementById('manual-tel').value = '';
-      document.getElementById('manual-cobertura').value = '';
-      document.getElementById('manual-horario').value = '';
-      document.getElementById('manual-sesiones').value = '1 / 10';
-    }
-
-    function renderizarAgendaCruzada() {
-      const tbody = document.getElementById('tabla-agenda-cruzada');
-      const filtroSel = document.getElementById('filtro-profesional-sec').value;
-      tbody.innerHTML = '';
-
-      const turnosFiltrados = turnosAgendados.filter(t => filtroSel === 'TODOS' || t.profesional === filtroSel);
-
-      if (turnosFiltrados.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">No hay turnos asignados para <strong>${filtroSel}</strong> con el filtro actual.</td></tr>`;
-        return;
-      }
-
-      turnosFiltrados.forEach(turno => {
-        const pac = basePacientes[turno.pacienteKey] || { nombreDisplay: turno.pacienteKey, dni: '-', telefono: '3420000000', cobertura: '-', sesiones: '1 / 10 sesiones' };
-        const ultima = esUltimaSesion(pac.sesiones);
-        
-        const telWa = pac.telefono ? pac.telefono.replace(/\D/g,'') : '3420000000';
-        const mensajeWa = encodeURIComponent(
-          ultima
-            ? `Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con ${turno.profesional}. Hoy cursa tu última sesión del ciclo, por favor traé o consultá por tu nueva orden/bono si continuás!`
-            : `Hola ${pac.nombreDisplay}! Te escribimos de CliniK (San Lorenzo 2826) para recordarte tu turno de ${turno.especialidad} (${turno.horario}) con ${turno.profesional}. Te esperamos!`
-        );
-        const urlWa = `https://wa.me/${telWa}?text=${mensajeWa}`;
-
-        const tr = document.createElement('tr');
-        tr.className = ultima ? "bg-amber-50/60 hover:bg-amber-100/60 transition" : "hover:bg-slate-50 transition";
-        tr.innerHTML = `
-          <td class="p-3 font-bold text-[#1d4e5f]">${turno.horario}</td>
-          <td class="p-3">${turno.especialidad}</td>
-          <td class="p-3">
-            <div class="font-bold text-slate-900">${pac.nombreDisplay}</div>
-            <div class="text-[11px] text-slate-500">DNI: ${pac.dni} | Tel: ${pac.telefono}</div>
-            <button onclick="verHistorialDirecto('${turno.pacienteKey}')" class="mt-1 px-2 py-0.5 bg-cyan-100 text-[#1d4e5f] hover:bg-cyan-200 font-bold rounded text-[10px] transition">📁 Abrir HCD</button>
-          </td>
-          <td class="p-3">${badgeSesionesHtml(pac.sesiones)}</td>
-          <td class="p-3">
-            <div class="font-semibold text-[#1d4e5f]">${turno.profesional}</div>
-            <div class="text-[11px] text-slate-500">${pac.cobertura}</div>
-          </td>
-          <td class="p-3">
-            <a href="${urlWa}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm text-xs transition">
-              <span>💬</span> Enviar Recordatorio
-            </a>
-          </td>
-          <td class="p-3">
-            <select class="p-1.5 bg-yellow-100 text-yellow-900 font-bold rounded-lg border border-yellow-300 text-xs">
-              <option value="espera" ${turno.estado === 'espera' ? 'selected' : ''}>🟡 En Espera</option>
-              <option value="en-atencion" ${turno.estado === 'en-atencion' ? 'selected' : ''}>🔵 Siendo Atendido</option>
-              <option value="atendido" ${turno.estado === 'atendido' ? 'selected' : ''}>🟢 Atendido</option>
-              <option value="demorado">🟠 Demorado</option>
-              <option value="cancelo">🔴 Canceló</option>
-            </select>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function verHistorialDirecto(nombreKey) {
-      seleccionarRol('secretaria');
-      document.getElementById('input-buscar-paciente-sec').value = nombreKey;
-      buscarHistorialPaciente('sec');
-      document.getElementById('seccion-buscador-sec').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function renderizarGrillaTurnos() {
-      const especialidad = document.getElementById('select-especialidad').value;
-      const contenedor = document.getElementById('grilla-turnos-container');
-      const displaySeña = document.getElementById('monto-seña-display');
-
-      contenedor.innerHTML = '';
-      document.getElementById('turno-seleccionado-id').value = '';
-      const lista = cupos[especialidad];
-
-      displaySeña.innerText = especialidad === 'convencional' ? "$3.000" : "$20.000";
-
-      lista.forEach(item => {
-        const disponibles = item.max - item.ocupados;
-        const tarjeta = document.createElement('div');
-        if (disponibles > 0) {
-          tarjeta.className = "p-3.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-[#1d4e5f] hover:shadow-md transition flex flex-col justify-between";
-          tarjeta.onclick = () => {
-            document.querySelectorAll('#grilla-turnos-container > div').forEach(d => {
-              d.classList.remove('border-2', 'border-[#6b1d2f]', 'bg-rose-50/30');
-            });
-            tarjeta.classList.add('border-2', 'border-[#6b1d2f]', 'bg-rose-50/30');
-            document.getElementById('turno-seleccionado-id').value = item.id;
-          };
-          tarjeta.innerHTML = `
-            <div>
-              <p class="font-bold text-xs text-[#1d4e5f]">${item.horario}</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">${item.profesional}</p>
-            </div>
-            <span class="text-xs font-bold text-emerald-700 mt-2.5 flex items-center justify-between">
-              <span>Quedan ${disponibles} lugares</span>
-              <span>Seleccionar ➔</span>
-            </span>`;
-        } else {
-          tarjeta.className = "p-3.5 bg-slate-100 border border-slate-200 rounded-xl opacity-60";
-          tarjeta.innerHTML = `
-            <div>
-              <p class="font-bold text-xs text-slate-500">${item.horario}</p>
-              <p class="text-[11px] text-slate-400">${item.profesional}</p>
-            </div>
-            <span class="text-xs font-bold text-rose-700 mt-2.5">Cupo Agotado</span>`;
-        }
-        contenedor.appendChild(tarjeta);
-      });
-    }
-
-    function gestionarEstadoStaff(selectElem, modalId, avisoId) {
-      document.getElementById(modalId).classList.add('hidden');
-      document.getElementById(avisoId).classList.add('hidden');
-      if (selectElem.value === 'reemplazo') document.getElementById(modalId).classList.remove('hidden');
-      if (selectElem.value === 'falta_aviso') document.getElementById(avisoId).classList.remove('hidden');
-    }
-
-    function ingresarProfesional(e) {
-      e.preventDefault();
-      profesionalActivo = document.getElementById('select-profesional').value;
-      document.getElementById('login-profesional').classList.add('hidden');
-      document.getElementById('contenido-profesional').classList.remove('hidden');
-      document.getElementById('titulo-profesional-activo').innerText = "Panel Clínico - " + profesionalActivo;
-      document.getElementById('filtro-profesional-prof').value = profesionalActivo;
-      poblarSelectorPacientesFicha(pacienteFichaActivaKey);
-      cargarTurnosProfesional();
-    }
-
-    function cargarTurnosProfesional() {
-      const tabla = document.getElementById('tabla-turnos-profesional');
-      const filtroProf = document.getElementById('filtro-profesional-prof').value;
-      tabla.innerHTML = '';
-
-      const turnosFiltrados = turnosAgendados.filter(t => filtroProf === 'TODOS' || t.profesional === filtroProf);
-
-      if (turnosFiltrados.length === 0) {
-        tabla.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">No hay turnos asignados para <strong>${filtroProf}</strong> con el filtro actual.</td></tr>`;
-        return;
-      }
-
-      turnosFiltrados.forEach(turno => {
-        const pac = basePacientes[turno.pacienteKey] || { nombreDisplay: turno.pacienteKey, dni: '-', telefono: '-', cobertura: '-', sesiones: '1 / 10 sesiones' };
-        const ultima = esUltimaSesion(pac.sesiones);
-        const tr = document.createElement('tr');
-        tr.className = ultima ? "bg-amber-50/60 hover:bg-amber-100/60" : "hover:bg-slate-50";
-        tr.innerHTML = `
-          <td class="p-3 font-bold text-[#1d4e5f]">${turno.horario}</td>
-          <td class="p-3 font-medium">
-            <span class="font-bold text-slate-900">${pac.nombreDisplay}</span>
-            <button onclick="completarBusquedaProfesional('${turno.pacienteKey}')" class="ml-2 px-2 py-0.5 bg-cyan-100 text-[#1d4e5f] hover:bg-cyan-200 font-bold rounded text-[10px]">📁 Abrir HCD</button>
-          </td>
-          <td class="p-3 text-slate-600">DNI: ${pac.dni} | 📱 ${pac.telefono}</td>
-          <td class="p-3">${badgeSesionesHtml(pac.sesiones)}</td>
-          <td class="p-3">${turno.especialidad} (${turno.profesional})</td>
-        `;
-        tabla.appendChild(tr);
-      });
-    }
-
-    function completarBusquedaProfesional(nombreKey) {
-      poblarSelectorPacientesFicha(nombreKey);
-      document.getElementById('input-buscar-paciente-prof').value = nombreKey;
-      buscarHistorialPaciente('prof');
-    }
-
-    function buscarHistorialPaciente(tipo) {
-      const query = document.getElementById(tipo === 'sec' ? 'input-buscar-paciente-sec' : 'input-buscar-paciente-prof').value.trim().toLowerCase();
-      const p = basePacientes[query];
-      const resContainer = document.getElementById(tipo === 'sec' ? 'resultado-busqueda-paciente-sec' : 'resultado-busqueda-paciente-prof');
-      if (p) {
-        ultimoPacienteConsultadoKey = query;
-        const ficha = asegurarFichaPaciente(query);
-        const ultima = esUltimaSesion(p.sesiones);
-        const sesionesResumen = ultima ? `${p.sesiones} — ⚠️ ÚLTIMA SESIÓN DEL CICLO` : p.sesiones;
-        const estadoAlta = ficha.estadoAlta || "En tratamiento activo";
-
-        resContainer.classList.remove('hidden');
-        document.getElementById(tipo === 'sec' ? 'res-nombre-sec' : 'res-nombre-prof').innerText = p.nombreDisplay.toUpperCase();
-        document.getElementById(tipo === 'sec' ? 'res-dni-sec' : 'res-dni-prof').innerText = p.dni;
-        document.getElementById(tipo === 'sec' ? 'res-tel-sec' : 'res-tel-prof').innerText = p.telefono;
-        document.getElementById(tipo === 'sec' ? 'res-cobertura-sec' : 'res-cobertura-prof').innerText = p.cobertura;
-        document.getElementById(tipo === 'sec' ? 'res-patologia-sec' : 'res-patologia-prof').innerText = ficha.patologiaMedica || p.patologia;
-
-        if (tipo === 'sec') {
-          document.getElementById('res-afeccion-sec').innerText = p.afeccion;
-          document.getElementById('res-sesiones-sec').innerText = sesionesResumen;
-          document.getElementById('res-alta-sec').innerText = estadoAlta;
-          document.getElementById('res-deuda-sec').innerText = p.estadoDeuda;
-          document.getElementById('res-evolucion-sec').innerText = ficha.evolucion || "Sin observaciones registradas";
-          document.getElementById('res-ejercicios-sec').innerText = ficha.ejercicios || "Sin ejercicios domiciliarios registrados";
-        } else {
-          document.getElementById('res-sesiones-prof').innerText = sesionesResumen;
-          document.getElementById('res-alta-prof').innerText = estadoAlta;
-          document.getElementById('res-deuda-prof').innerText = p.estadoDeuda;
-          poblarSelectorPacientesFicha(query);
-        }
-      } else {
-        alert("Paciente no encontrado. Verificá que el nombre y apellido coincidan.");
-        resContainer.classList.add('hidden');
-      }
-    }
-
-    function enviarResumenWhatsapp(origen) {
-      const key = ultimoPacienteConsultadoKey || pacienteFichaActivaKey;
-      const p = basePacientes[key];
-      if (!p) {
-        alert("Primero seleccioná o buscá un paciente para enviar su resumen por WhatsApp.");
-        return;
-      }
-
-      const ficha = asegurarFichaPaciente(key);
-      const telWa = p.telefono ? p.telefono.replace(/\D/g, '') : '3420000000';
-      const lineas = [
-        `Hola ${p.nombreDisplay}! Compartimos el resumen de tu Historia Clínica en *CliniK* (San Lorenzo 2826, Santa Fe):`,
-        `• *Sesiones:* ${p.sesiones}`,
-        `• *Estado / Alta:* ${ficha.estadoAlta || "En tratamiento activo"}`,
-        `• *Diagnóstico / Patología:* ${ficha.patologiaMedica || p.patologia}`,
-        `• *EVA:* ${ficha.eva ?? 5}/10`,
-        ficha.evolucion ? `• *Evolución:* ${ficha.evolucion}` : null,
-        ficha.ejercicios ? `• *Ejercicios domiciliarios:* ${ficha.ejercicios}` : null,
-        ficha.linkEstudios ? `• *Estudios:* ${ficha.linkEstudios}` : null
-      ].filter(Boolean);
-
-      const urlWa = `https://wa.me/${telWa}?text=${encodeURIComponent(lineas.join('\n'))}`;
-      window.open(urlWa, '_blank');
-    }
-
-    function exportarResumenHcdPdf() {
-      const key = ultimoPacienteConsultadoKey || pacienteFichaActivaKey;
-      const p = basePacientes[key];
-      if (!p) {
-        alert("Primero buscá o abrí la ficha de un paciente para generar su resumen.");
-        return;
-      }
-
-      const ficha = asegurarFichaPaciente(key);
-      const puntosFrente = (ficha.puntosFrente || []).length;
-      const puntosEspalda = (ficha.puntosEspalda || []).length;
-      const evaVal = ficha.eva ?? 5;
-      const patMedica = ficha.patologiaMedica || "No especificada en ficha";
-      const estadoAlta = ficha.estadoAlta || "En tratamiento activo";
-      const linkEstudios = ficha.linkEstudios || "Sin enlace registrado";
-      const evolucion = ficha.evolucion || "Sin observaciones adicionales registradas";
-      const ejercicios = ficha.ejercicios || "Sin indicaciones domiciliarias registradas";
-      const hoy = new Date().toLocaleDateString('es-AR');
-
-      document.getElementById('print-fecha').innerText = hoy;
-      document.getElementById('print-profesional').innerText = profesionalActivo || "Staff Profesional CliniK";
-      document.getElementById('print-nombre').innerText = p.nombreDisplay;
-      document.getElementById('print-dni').innerText = p.dni;
-      document.getElementById('print-tel').innerText = p.telefono;
-      document.getElementById('print-cobertura').innerText = p.cobertura;
-      document.getElementById('print-sesiones').innerText = p.sesiones;
-      document.getElementById('print-alta').innerText = estadoAlta;
-      document.getElementById('print-deuda').innerText = p.estadoDeuda;
-      document.getElementById('print-patologia').innerText = p.patologia;
-      document.getElementById('print-patologia-medica').innerText = patMedica;
-      document.getElementById('print-afeccion').innerText = p.afeccion;
-      document.getElementById('print-eva').innerText = `${evaVal} / 10`;
-      document.getElementById('print-bodymap').innerText = `${puntosFrente} punto(s) en vista frente · ${puntosEspalda} punto(s) en vista espaldas`;
-      document.getElementById('print-estudios').innerText = linkEstudios;
-      document.getElementById('print-evolucion').innerText = evolucion;
-      document.getElementById('print-ejercicios').innerText = ejercicios;
-
-      const contenedorImpresion = document.getElementById('resumen-impresion-hcd');
-      contenedorImpresion.classList.remove('hidden');
-
-      window.print();
-
-      setTimeout(() => {
-        contenedorImpresion.classList.add('hidden');
-      }, 400);
-    }
-
-    function marcarBodyMap(event, vista) {
-      const ficha = asegurarFichaPaciente(pacienteFichaActivaKey);
-      if (!ficha) return;
-      const area = event.currentTarget;
-      const rect = area.getBoundingClientRect();
-      const x = Math.round(event.clientX - rect.left);
-      const y = Math.round(event.clientY - rect.top);
-
-      if (vista === 'frente') {
-        ficha.puntosFrente.push({ x, y });
-      } else {
-        ficha.puntosEspalda.push({ x, y });
-      }
-      renderizarPuntosBodyMap(ficha.puntosFrente, ficha.puntosEspalda);
-    }
-
-    function limpiarBodyMaps() {
-      const ficha = asegurarFichaPaciente(pacienteFichaActivaKey);
-      if (ficha) {
-        ficha.puntosFrente = [];
-        ficha.puntosEspalda = [];
-      }
-      document.getElementById('puntos-frente-container').innerHTML = '';
-      document.getElementById('puntos-espalda-container').innerHTML = '';
-    }
-
-    function actualizarEva(val) {
-      let desc = val < 4 ? "Leve" : (val < 8 ? "Moderado" : "Severo / Extremo");
-      document.getElementById('eva-valor-label').innerText = val + " / 10 (" + desc + ")";
-    }
-
-    function guardarFichaCompleta() {
-      const p = basePacientes[pacienteFichaActivaKey];
-      if (!p) {
-        alert("Seleccioná un paciente válido.");
-        return;
-      }
-
-      const ficha = asegurarFichaPaciente(pacienteFichaActivaKey);
-      ficha.eva = parseInt(document.getElementById('rango-eva').value, 10);
-      ficha.patologiaMedica = document.getElementById('input-patologia-medica').value.trim();
-      ficha.estadoAlta = document.getElementById('select-estado-alta').value;
-      ficha.evolucion = document.getElementById('input-evolucion-clinica').value.trim();
-      ficha.linkEstudios = document.getElementById('input-link-estudios').value.trim();
-      ficha.ejercicios = document.getElementById('input-ejercicios-domiciliarios').value.trim();
-
-      if (ficha.patologiaMedica) {
-        p.patologia = ficha.patologiaMedica;
-      }
-
-      ultimoPacienteConsultadoKey = pacienteFichaActivaKey;
-      renderizarAgendaCruzada();
-      if (!document.getElementById('resultado-busqueda-paciente-sec').classList.contains('hidden')) {
-        buscarHistorialPaciente('sec');
-      }
-      if (!document.getElementById('resultado-busqueda-paciente-prof').classList.contains('hidden')) {
-        buscarHistorialPaciente('prof');
-      }
-
-      alert(`Ficha guardada y sincronizada para ${p.nombreDisplay} (Estado: ${ficha.estadoAlta}).`);
-    }
-
-    function cerrarSesionProfesional() {
-      document.getElementById('login-profesional').classList.remove('hidden');
-      document.getElementById('contenido-profesional').classList.add('hidden');
-    }
-
-    function confirmarReservaConSeña() {
-      const nombre = document.getElementById('input-nombre-paciente').value.trim();
-      const dni = document.getElementById('input-dni-paciente').value.trim();
-      const telefono = document.getElementById('input-tel-paciente').value.trim();
-      const tipoCobertura = document.getElementById('select-tipo-cobertura').value;
-      const nombreOS = document.getElementById('input-obra-social-nombre').value.trim();
-      const especialidad = document.getElementById('select-especialidad').value;
-      const idTurno = document.getElementById('turno-seleccionado-id').value;
-      const archivo = document.getElementById('input-comprobante').files[0];
-
-      if (!nombre || !dni || !telefono || !idTurno || !archivo) {
-        alert("Por favor completá tu nombre, DNI, teléfono, seleccioná un horario y adjuntá el comprobante.");
-        return;
-      }
-
-      if (tipoCobertura === 'Obra Social' && !nombreOS) {
-        alert("Por favor indicá el nombre de tu Obra Social o Prepaga.");
-        return;
-      }
-
-      const coberturaFinal = tipoCobertura === 'Particular' ? 'Particular' : `Obra Social: ${nombreOS}`;
-      const keyPaciente = nombre.toLowerCase();
-      const telClean = telefono.replace(/\D/g,'');
-
-      let slotElegido = null;
-      cupos[especialidad].forEach(slot => {
-        if (slot.id === idTurno) {
-          slot.ocupados += 1;
-          slotElegido = slot;
-        }
-      });
-
-      const montoSeña = especialidad === 'convencional' ? 3000 : 20000;
-      const nombreEsp = especialidad === 'convencional' ? 'Kinesiología Convencional' : (especialidad === 'quiropraxia' ? 'Quiropraxia' : 'RPG / ATM');
-
-      basePacientes[keyPaciente] = {
-        nombreDisplay: nombre,
-        dni: dni,
-        telefono: telClean,
-        cobertura: coberturaFinal,
-        patologia: "Primera consulta / Evaluación kinésica",
-        afeccion: "Reservado vía Turnero Web",
-        sesiones: "1 / 10 sesiones",
-        estadoDeuda: `✓ Seña abonada ($${montoSeña.toLocaleString('es-AR')})`,
-        fichaClinica: {
-          eva: 5,
-          patologiaMedica: "",
-          estadoAlta: "En tratamiento activo",
-          evolucion: "",
-          ejercicios: "",
-          linkEstudios: "",
-          puntosFrente: [],
-          puntosEspalda: []
-        }
-      };
-
-      turnosAgendados.unshift({
-        horario: slotElegido ? slotElegido.horario : "Horario Confirmado",
-        especialidad: nombreEsp,
-        pacienteKey: keyPaciente,
-        profesional: slotElegido ? slotElegido.profesional : "Staff CliniK",
-        estado: "espera",
-        obs: `Turno Web - Seña $${montoSeña.toLocaleString('es-AR')} ✓`
-      });
-
-      if (especialidad === 'convencional') {
-        totalConvencional += 3000;
-        countConvencional += 1;
-        document.getElementById('caja-convencional-monto').innerText = `$${totalConvencional.toLocaleString('es-AR')} (${countConvencional} turnos)`;
-      } else {
-        totalEspecial += 20000;
-        countEspecial += 1;
-        document.getElementById('caja-especial-monto').innerText = `$${totalEspecial.toLocaleString('es-AR')} (${countEspecial} turnos)`;
-      }
-      document.getElementById('caja-total-monto').innerText = `$${(totalConvencional + totalEspecial).toLocaleString('es-AR')}`;
-
-      poblarSelectorPacientesFicha(keyPaciente);
-      renderizarGrillaTurnos();
-      renderizarAgendaCruzada();
-
-      alert(`¡Turno confirmado para ${nombre}!\n\nTus datos ya quedaron sincronizados con Secretaría, el Profesional y tu Historia Clínica.`);
-      
-      document.getElementById('input-nombre-paciente').value = '';
-      document.getElementById('input-dni-paciente').value = '';
-      document.getElementById('input-tel-paciente').value = '';
-      document.getElementById('input-obra-social-nombre').value = '';
-      document.getElementById('input-comprobante').value = '';
-    }
-  </script>
-</body>
-</html>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Modalidad
